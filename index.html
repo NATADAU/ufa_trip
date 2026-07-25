@@ -2,19 +2,20 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Поездка в Башкортостан — 3–9 августа 2026</title>
 
   <meta
     name="description"
-    content="Рабочий план поездки в Республику Башкортостан 3–9 августа 2026 года. Технический специалист — Даутова Н.Р."
+    content="Общая программа поездки экспертов в Республику Башкортостан 3–9 августа 2026 года."
   >
 
   <style>
     :root {
       --navy: #173f4f;
       --teal: #2f8993;
+      --teal-dark: #246d75;
       --teal-light: #dceff1;
       --yellow: #f1df96;
       --yellow-light: #fff7d8;
@@ -22,13 +23,14 @@
       --coral-light: #fbe5df;
       --green: #5b8f68;
       --green-light: #e4f0e6;
+      --blue-light: #e5edf6;
       --text: #20323a;
       --muted: #687981;
       --line: #d7dddf;
       --background: #f4f6f5;
       --white: #ffffff;
-      --shadow: 0 18px 50px rgba(23, 63, 79, 0.12);
-      --sidebar-width: 290px;
+      --sidebar-width: 285px;
+      --shadow: 0 18px 50px rgba(23, 63, 79, 0.11);
     }
 
     * {
@@ -53,11 +55,14 @@
     }
 
     button,
-    input {
+    select,
+    input,
+    textarea {
       font: inherit;
     }
 
-    button {
+    button,
+    select {
       cursor: pointer;
     }
 
@@ -74,17 +79,17 @@
       top: 0;
       height: 100vh;
       overflow-y: auto;
-      padding: 28px 20px;
+      padding: 27px 19px;
       color: var(--white);
       background:
         radial-gradient(
           circle at 10% 12%,
-          rgba(241, 223, 150, 0.2),
+          rgba(241, 223, 150, 0.18),
           transparent 28%
         ),
         radial-gradient(
           circle at 90% 76%,
-          rgba(223, 133, 111, 0.18),
+          rgba(223, 133, 111, 0.16),
           transparent 28%
         ),
         var(--navy);
@@ -93,8 +98,8 @@
     .brand-label,
     .navigation-title,
     .page-kicker {
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 11px;
+      font-weight: 850;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
@@ -104,19 +109,20 @@
     }
 
     .brand h1 {
-      margin: 8px 0 5px;
-      font-size: 29px;
-      line-height: 1.05;
+      margin: 7px 0 4px;
+      font-size: 28px;
+      line-height: 1.06;
     }
 
     .brand p {
-      margin: 12px 0 26px;
+      margin: 12px 0 24px;
       color: rgba(255, 255, 255, 0.72);
+      font-size: 14px;
     }
 
     .navigation-title {
-      margin: 23px 10px 8px;
-      color: rgba(255, 255, 255, 0.48);
+      margin: 22px 10px 8px;
+      color: rgba(255, 255, 255, 0.44);
     }
 
     .navigation {
@@ -143,22 +149,73 @@
     .navigation button.active {
       color: var(--navy);
       background: var(--yellow);
-      font-weight: 800;
+      font-weight: 850;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
     }
 
     .sidebar-note {
-      margin-top: 28px;
-      padding: 15px;
+      margin-top: 27px;
+      padding: 14px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 15px;
-      color: rgba(255, 255, 255, 0.68);
-      font-size: 13px;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 12px;
     }
 
-    /* Мобильная панель */
+    /* Верхняя панель */
 
-    .mobile-header {
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(244, 246, 245, 0.94);
+      backdrop-filter: blur(14px);
+    }
+
+    .participant-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .participant-control label {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .participant-control select {
+      max-width: 360px;
+      padding: 9px 35px 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--text);
+      background: var(--white);
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .small-button {
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 10px;
+      color: var(--navy);
+      background: var(--teal-light);
+      font-weight: 800;
+    }
+
+    .mobile-menu-button {
       display: none;
     }
 
@@ -166,19 +223,22 @@
 
     main {
       min-width: 0;
-      padding: 34px;
+    }
+
+    .content {
+      padding: 30px 34px 55px;
     }
 
     .page {
       max-width: 1240px;
       margin: 0 auto;
-      animation: page-in 0.22s ease;
+      animation: page-in 0.2s ease;
     }
 
     @keyframes page-in {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(7px);
       }
 
       to {
@@ -187,13 +247,13 @@
       }
     }
 
-    /* Главная заставка */
+    /* Главная */
 
     .hero {
       position: relative;
       overflow: hidden;
-      padding: clamp(32px, 5vw, 62px);
-      border-radius: 30px;
+      padding: clamp(31px, 5vw, 58px);
+      border-radius: 28px;
       color: var(--white);
       background: linear-gradient(135deg, var(--navy), var(--teal));
       box-shadow: var(--shadow);
@@ -202,30 +262,26 @@
     .hero::after {
       content: "";
       position: absolute;
-      top: -140px;
-      right: -100px;
-      width: 330px;
-      height: 330px;
-      border: 52px solid rgba(241, 223, 150, 0.16);
+      top: -135px;
+      right: -95px;
+      width: 320px;
+      height: 320px;
+      border: 50px solid rgba(241, 223, 150, 0.15);
       border-radius: 50%;
     }
 
     .hero .page-kicker {
+      position: relative;
+      z-index: 1;
       color: var(--yellow);
     }
-
-    /*
-      Размер заголовка уменьшен:
-      раньше максимальный размер был 82 px,
-      теперь — 58 px.
-    */
 
     .hero h2 {
       position: relative;
       z-index: 1;
       max-width: 850px;
       margin: 0;
-      font-size: clamp(34px, 5vw, 58px);
+      font-size: clamp(34px, 5vw, 56px);
       line-height: 1.02;
       letter-spacing: -0.035em;
     }
@@ -234,9 +290,9 @@
       position: relative;
       z-index: 1;
       max-width: 820px;
-      margin: 24px 0 0;
+      margin: 22px 0 0;
       color: rgba(255, 255, 255, 0.82);
-      font-size: 20px;
+      font-size: 19px;
     }
 
     .chips {
@@ -245,7 +301,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 9px;
-      margin-top: 26px;
+      margin-top: 25px;
     }
 
     .chip,
@@ -255,7 +311,7 @@
       padding: 6px 10px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 820;
     }
 
     .chip {
@@ -283,10 +339,25 @@
       background: var(--green-light);
     }
 
-    /* Заголовки страниц */
+    .badge.speaker {
+      color: #36506d;
+      background: var(--blue-light);
+    }
+
+    .badge.technical {
+      color: #765c00;
+      background: var(--yellow-light);
+    }
+
+    .badge.organizer {
+      color: #8d3d2a;
+      background: var(--coral-light);
+    }
+
+    /* Заголовок страницы */
 
     .page-header {
-      margin-bottom: 24px;
+      margin-bottom: 23px;
     }
 
     .page-kicker {
@@ -297,23 +368,23 @@
     .page-header h2 {
       margin: 0;
       color: var(--navy);
-      font-size: clamp(34px, 5vw, 56px);
+      font-size: clamp(34px, 5vw, 55px);
       line-height: 1.02;
       letter-spacing: -0.035em;
     }
 
     .page-description {
       max-width: 850px;
-      margin: 14px 0 0;
+      margin: 13px 0 0;
       color: var(--muted);
       font-size: 17px;
     }
 
-    /* Сетки и карточки */
+    /* Карточки и сетки */
 
     .grid {
       display: grid;
-      gap: 17px;
+      gap: 16px;
     }
 
     .grid.two {
@@ -335,16 +406,18 @@
     .statistic,
     .event,
     .check-item,
-    .table-wrapper {
+    .table-wrapper,
+    .person-card {
       border: 1px solid var(--line);
       background: var(--white);
       box-shadow: 0 10px 30px rgba(31, 68, 78, 0.055);
     }
 
     .card,
-    .statistic {
-      padding: 23px;
-      border-radius: 20px;
+    .statistic,
+    .person-card {
+      padding: 22px;
+      border-radius: 19px;
     }
 
     .card.note {
@@ -357,21 +430,28 @@
       background: var(--coral-light);
     }
 
-    .card h3 {
+    .card.success {
+      border-color: #c7ddcc;
+      background: var(--green-light);
+    }
+
+    .card h3,
+    .person-card h3 {
       margin: 0 0 9px;
       color: var(--navy);
-      font-size: 21px;
+      font-size: 20px;
       line-height: 1.2;
     }
 
-    .card p:last-child {
+    .card p:last-child,
+    .person-card p:last-child {
       margin-bottom: 0;
     }
 
     .statistic strong {
       display: block;
       color: var(--navy);
-      font-size: 35px;
+      font-size: 34px;
       line-height: 1;
     }
 
@@ -382,12 +462,12 @@
     }
 
     .section-title {
-      margin: 34px 0 14px;
+      margin: 33px 0 14px;
       color: var(--navy);
-      font-size: 26px;
+      font-size: 25px;
     }
 
-    /* Расписание */
+    /* События */
 
     .timeline {
       display: grid;
@@ -396,10 +476,10 @@
 
     .event {
       display: grid;
-      grid-template-columns: 125px minmax(0, 1fr) 235px;
+      grid-template-columns: 125px minmax(0, 1fr) 250px;
       gap: 18px;
-      padding: 19px;
-      border-radius: 18px;
+      padding: 18px;
+      border-radius: 17px;
     }
 
     .event time {
@@ -424,22 +504,28 @@
       font-size: 14px;
     }
 
+    .event-participants {
+      margin-top: 7px !important;
+      color: var(--muted) !important;
+      font-size: 12px;
+    }
+
     /* Таблицы */
 
     .table-wrapper {
       overflow-x: auto;
-      border-radius: 18px;
+      border-radius: 17px;
     }
 
     table {
       width: 100%;
-      min-width: 880px;
+      min-width: 850px;
       border-collapse: collapse;
     }
 
     th,
     td {
-      padding: 14px;
+      padding: 13px;
       border-bottom: 1px solid var(--line);
       text-align: left;
       vertical-align: top;
@@ -457,6 +543,21 @@
 
     tbody tr:hover {
       background: #fafcfc;
+    }
+
+    /* Участники */
+
+    .person-meta {
+      display: grid;
+      gap: 5px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .person-role {
+      margin: 0;
+      color: var(--text);
     }
 
     /* Чек-листы */
@@ -517,7 +618,7 @@
     }
 
     .progress {
-      margin: 18px 0 28px;
+      margin: 18px 0 27px;
     }
 
     .progress-info {
@@ -552,17 +653,24 @@
       margin-top: 7px;
     }
 
+    .empty-state {
+      padding: 38px;
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      color: var(--muted);
+      background: var(--white);
+      text-align: center;
+    }
+
     .footer-note {
-      margin-top: 30px;
+      margin-top: 29px;
       color: var(--muted);
       font-size: 13px;
     }
 
-    /* Адаптивная версия */
-
     @media (max-width: 1050px) {
       :root {
-        --sidebar-width: 245px;
+        --sidebar-width: 240px;
       }
 
       .statistics {
@@ -582,7 +690,7 @@
       }
     }
 
-    @media (max-width: 740px) {
+    @media (max-width: 760px) {
       .site {
         display: block;
       }
@@ -608,37 +716,40 @@
         background: rgba(0, 0, 0, 0.42);
       }
 
-      .mobile-header {
-        position: sticky;
-        top: 0;
-        z-index: 30;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 12px 14px;
-        color: var(--white);
-        background: var(--navy);
+      .topbar {
+        padding: 10px 12px;
       }
 
-      .mobile-header button {
-        padding: 7px 10px;
-        border: 0;
-        border-radius: 9px;
-        color: var(--navy);
-        background: var(--yellow);
-        font-weight: 900;
+      .mobile-menu-button {
+        display: inline-flex;
       }
 
-      main {
-        padding: 20px 13px 44px;
+      .participant-control {
+        flex: 1;
+      }
+
+      .participant-control label {
+        display: none;
+      }
+
+      .participant-control select {
+        width: 100%;
+      }
+
+      .topbar-actions .share-label {
+        display: none;
+      }
+
+      .content {
+        padding: 20px 13px 45px;
       }
 
       .hero {
-        border-radius: 22px;
+        border-radius: 21px;
       }
 
       .hero h2 {
-        font-size: 36px;
+        font-size: 35px;
       }
 
       .statistics,
@@ -657,15 +768,13 @@
       }
     }
 
-    /* Печать */
-
     @media print {
       body {
         background: var(--white);
       }
 
       .sidebar,
-      .mobile-header,
+      .topbar,
       .toolbar {
         display: none !important;
       }
@@ -674,7 +783,7 @@
         display: block;
       }
 
-      main {
+      .content {
         padding: 0;
       }
 
@@ -687,7 +796,8 @@
       .statistic,
       .event,
       .check-item,
-      .table-wrapper {
+      .table-wrapper,
+      .person-card {
         box-shadow: none;
         break-inside: avoid;
       }
@@ -717,11 +827,6 @@
 </head>
 
 <body>
-  <header class="mobile-header">
-    <strong>Башкортостан · 3–9 августа</strong>
-    <button id="menu-button" type="button">Меню</button>
-  </header>
-
   <div class="site">
     <aside class="sidebar">
       <div class="brand">
@@ -731,33 +836,849 @@
 
         <p>
           3–9 августа 2026 года<br>
-          Даутова Н.Р.
+          Общая программа участников
         </p>
       </div>
 
       <div id="navigation"></div>
 
       <div class="sidebar-note">
-        Сайт состоит из одного файла. Отметки в чек-листах
-        сохраняются в браузере на конкретном устройстве.
+        Выберите себя в верхней панели. После этого раздел
+        «Моя программа» покажет только относящиеся к вам события.
       </div>
     </aside>
 
     <main>
-      <div id="page" class="page"></div>
+      <header class="topbar">
+        <button
+          id="mobile-menu-button"
+          class="small-button mobile-menu-button"
+          type="button"
+          aria-label="Открыть меню"
+        >
+          Меню
+        </button>
+
+        <div class="participant-control">
+          <label for="participant-select">
+            Участник:
+          </label>
+
+          <select id="participant-select"></select>
+        </div>
+
+        <div class="topbar-actions">
+          <button
+            id="share-button"
+            class="small-button"
+            type="button"
+          >
+            <span class="share-label">Скопировать ссылку</span>
+          </button>
+
+          <button
+            id="print-top-button"
+            class="small-button"
+            type="button"
+          >
+            Печать
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div id="page" class="page"></div>
+      </div>
     </main>
   </div>
 
   <script>
+    const participants = [
+      {
+        id: "all",
+        name: "Все участники",
+        role: "Общая программа",
+        tags: ["all"]
+      },
+      {
+        id: "bitova",
+        name: "Битова А.Л.",
+        role: "РБОО «ЦЛП», руководитель проекта",
+        arrival: "3 августа",
+        departure: "уточняется",
+        tags: ["speaker", "organizer"]
+      },
+      {
+        id: "karanevskaya",
+        name: "Караневская О.В.",
+        role: "Педагог-дефектолог, ведущая мастер-класса",
+        arrival: "3 августа",
+        departure: "7 августа",
+        tags: ["speaker"]
+      },
+      {
+        id: "dautova",
+        name: "Даутова Н.Р.",
+        role: "Технический специалист РБОО «ЦЛП»",
+        arrival: "3 августа",
+        departure: "9 августа",
+        tags: ["technical", "organizer"]
+      },
+      {
+        id: "varaeva",
+        name: "Вараева Ю.Р.",
+        role: "Врач-эндокринолог, ведущая семинара",
+        arrival: "3 августа",
+        departure: "7 августа",
+        tags: ["speaker"]
+      },
+      {
+        id: "beregovaya",
+        name: "Береговая Е.Б.?",
+        role: "БФ «Образ жизни»",
+        arrival: "предположительно 3 августа",
+        departure: "уточняется",
+        tags: ["speaker", "organizer"]
+      },
+      {
+        id: "zeldin",
+        name: "Зельдин Л.М.",
+        role: "Эксперт",
+        arrival: "3 августа",
+        departure: "уточняется",
+        tags: ["expert"]
+      },
+      {
+        id: "fadina",
+        name: "Фадина А.К.",
+        role: "РБОО «ЦЛП»",
+        arrival: "3 августа",
+        departure: "уточняется",
+        tags: ["expert", "organizer"]
+      },
+      {
+        id: "portnyagina",
+        name: "Портнягина Т.А.",
+        role: "БФ «Старость в радость»",
+        arrival: "3 августа",
+        departure: "7 августа",
+        tags: ["speaker", "expert"]
+      },
+      {
+        id: "solomanidina",
+        name: "Соломанидина О.Ю.",
+        role: "Эксперт, юрист",
+        arrival: "3 августа, поезд",
+        departure: "7 августа",
+        tags: ["expert"]
+      },
+      {
+        id: "gareeva",
+        name: "Гареева А.Р.",
+        role: "БОФ «Мархамат»",
+        arrival: "находится в регионе",
+        departure: "уточняется",
+        tags: ["speaker", "organizer"]
+      },
+      {
+        id: "andrev",
+        name: "Андрев Л.",
+        role: "Эксперт по уходу",
+        arrival: "5 августа",
+        departure: "8 августа",
+        tags: ["speaker", "expert"]
+      },
+      {
+        id: "soloveva",
+        name: "Соловьева Н.В.",
+        role: "Врач-психиатр",
+        arrival: "5 августа",
+        departure: "7 августа",
+        tags: ["speaker"]
+      },
+      {
+        id: "sisneva",
+        name: "Сиснева М.Е.",
+        role: "Клинический психолог",
+        arrival: "5 августа",
+        departure: "7 августа",
+        tags: ["speaker"]
+      },
+      {
+        id: "kantor",
+        name: "Кантор П.Ю.",
+        role: "Старший юрист РБОО «ЦЛП»",
+        arrival: "5 августа",
+        departure: "14 августа?",
+        tags: ["speaker", "expert"]
+      },
+      {
+        id: "shalkovskaya",
+        name: "Шалковская О.В.",
+        role: "СФИ / БФ «Жизненный путь»",
+        arrival: "5 августа",
+        departure: "14 августа?",
+        tags: ["speaker", "expert"]
+      },
+      {
+        id: "bakulina",
+        name: "Бакулина Е.Г.",
+        role: "Минтруд России",
+        arrival: "5 августа",
+        departure: "уточняется",
+        tags: ["speaker", "organizer"]
+      }
+    ];
+
+    const firstGroup = [
+      "bitova",
+      "karanevskaya",
+      "dautova",
+      "varaeva",
+      "beregovaya",
+      "zeldin",
+      "fadina"
+    ];
+
+    const fieldGroup = [
+      "bitova",
+      "karanevskaya",
+      "dautova",
+      "varaeva",
+      "beregovaya",
+      "portnyagina",
+      "solomanidina",
+      "fadina",
+      "gareeva",
+      "zeldin"
+    ];
+
+    const seminarGroup = participants
+      .filter(person => person.id !== "all")
+      .map(person => person.id);
+
+    const events = [
+      {
+        id: "d3-airport",
+        day: "day3",
+        date: "3 августа",
+        weekday: "Понедельник",
+        time: "09:00, мск",
+        title: "Сбор основной группы в аэропорту",
+        place: "Шереметьево, терминал B",
+        participants: firstGroup,
+        badge: "Сбор группы",
+        badgeType: "confirmed",
+        general:
+          "Основной группе рекомендуется быть в аэропорту к 09:00.",
+        task:
+          "Проверить документы, багаж и наличие рабочих материалов."
+      },
+      {
+        id: "d3-flight",
+        day: "day3",
+        date: "3 августа",
+        weekday: "Понедельник",
+        time: "11:40, мск",
+        title: "Вылет в Уфу",
+        place: "Аэрофлот, рейс SU 1234, терминал B",
+        participants: firstGroup,
+        badge: "Рейс подтверждён",
+        badgeType: "confirmed",
+        general:
+          "Вылет основной группы из Шереметьево в Уфу.",
+        task:
+          "Хранить документы и необходимую технику в ручной клади."
+      },
+      {
+        id: "d3-portnyagina",
+        day: "day3",
+        date: "3 августа",
+        weekday: "Понедельник",
+        time: "15:00, Уфа",
+        title: "Прибытие Портнягиной Т.А.",
+        place: "Аэропорт Уфа, рейс S7-5045",
+        participants: ["portnyagina"],
+        badge: "Трансфер уточнить",
+        badgeType: "warning",
+        general:
+          "Рейс Новосибирск — Уфа.",
+        task:
+          "Сверить встречу в аэропорту и контакт водителя."
+      },
+      {
+        id: "d3-arrival",
+        day: "day3",
+        date: "3 августа",
+        weekday: "Понедельник",
+        time: "15:50, Уфа",
+        title: "Прибытие основной группы",
+        place: "Аэропорт Уфа",
+        participants: firstGroup,
+        badge: "SU 1234",
+        badgeType: "confirmed",
+        general:
+          "Получение багажа и общий сбор перед выездом.",
+        task:
+          "Не покидать зону сбора до подтверждения организатора."
+      },
+      {
+        id: "d3-imenlek",
+        day: "day3",
+        date: "3 августа",
+        weekday: "Понедельник",
+        time: "16:30–18:00",
+        title: "Посещение РГЦ «Именлек»",
+        place: "Уфа, ул. Рихарда Зорге, 71/2",
+        participants: [
+          "bitova",
+          "karanevskaya",
+          "dautova",
+          "varaeva",
+          "beregovaya",
+          "fadina",
+          "gareeva",
+          "zeldin"
+        ],
+        badge: "Площадка семинара",
+        general:
+          "Знакомство с площадкой и предварительный осмотр помещений.",
+        task:
+          "Участникам сообщить организаторам о специальных потребностях."
+      },
+      {
+        id: "d3-solomanidina",
+        day: "day3",
+        date: "3 августа",
+        weekday: "Понедельник",
+        time: "Уточняется",
+        title: "Прибытие Соломанидиной О.Ю.",
+        place: "Железнодорожный вокзал Уфы",
+        participants: ["solomanidina"],
+        badge: "Время уточняется",
+        badgeType: "warning",
+        general:
+          "Время прибытия и трансфер необходимо подтвердить.",
+        task:
+          "Передать данные билета организаторам."
+      },
+      {
+        id: "d3-hotel",
+        day: "day3",
+        date: "3 августа",
+        weekday: "Понедельник",
+        time: "После 18:00",
+        title: "Заселение",
+        place: "Эко-усадьба «Гнездо»? / гостиницы в Уфе",
+        participants: fieldGroup,
+        badge: "Размещение уточняется",
+        badgeType: "warning",
+        general:
+          "Предполагаемое размещение группы.",
+        task:
+          "Проверить номер, время завтрака и место сбора утром."
+      },
+
+      {
+        id: "d4-departure",
+        day: "day4",
+        date: "4 августа",
+        weekday: "Вторник",
+        time: "07:00",
+        title: "Выезд",
+        place: "Из места размещения",
+        participants: fieldGroup,
+        general:
+          "Начало выездной программы.",
+        task:
+          "Быть в месте сбора заранее, взять воду и необходимые вещи."
+      },
+      {
+        id: "d4-south",
+        day: "day4",
+        date: "4 августа",
+        weekday: "Вторник",
+        time: "10:00–13:00",
+        title: "Работа в ДСО «Южный»",
+        place: "г. Кумертау, с. Маячный, ул. Ленина, 22",
+        participants: fieldGroup,
+        general:
+          "Рабочее посещение учреждения.",
+        task:
+          "Соблюдать согласованный порядок посещения и фотосъёмки."
+      },
+      {
+        id: "d4-lunch",
+        day: "day4",
+        date: "4 августа",
+        weekday: "Вторник",
+        time: "14:00–15:00",
+        title: "Обсуждение и обед",
+        place: "Место уточняется",
+        participants: fieldGroup,
+        general:
+          "Обсуждение первого посещения.",
+        task:
+          "Зафиксировать вопросы и предложения для дальнейшей работы."
+      },
+      {
+        id: "d4-goodhearts",
+        day: "day4",
+        date: "4 августа",
+        weekday: "Вторник",
+        time: "15:00–18:30",
+        title: "Переезд и работа в ДСО «Добрые сердца»",
+        place: "г. Ишимбай, ул. Северная, 1А",
+        participants: fieldGroup,
+        general:
+          "Переезд и рабочее посещение учреждения.",
+        task:
+          "Следить за сообщениями организаторов о точном времени выезда."
+      },
+      {
+        id: "d4-return",
+        day: "day4",
+        date: "4 августа",
+        weekday: "Вторник",
+        time: "20:00",
+        title: "Возвращение и ужин",
+        place: "Место размещения",
+        participants: fieldGroup,
+        general:
+          "Ориентировочное время возвращения.",
+        task:
+          "Проверить программу и время сбора на следующий день."
+      },
+
+      {
+        id: "d5-departure",
+        day: "day5",
+        date: "5 августа",
+        weekday: "Среда",
+        time: "07:00–09:30",
+        title: "Переезд в Серафимовский",
+        place: "Туймазинский район",
+        participants: fieldGroup,
+        general:
+          "Ранний выезд к месту первого посещения.",
+        task:
+          "Быть готовым к длительному переезду."
+      },
+      {
+        id: "d5-planet",
+        day: "day5",
+        date: "5 августа",
+        weekday: "Среда",
+        time: "09:30–13:00",
+        title: "Работа в ДСО «Планета детства»",
+        place: "с. Серафимовский, ул. 55-летия Победы",
+        participants: fieldGroup,
+        general:
+          "Часть группы далее выезжает в Верхнетроицкий.",
+        task:
+          "Уточнить у организаторов, в какой группе вы работаете."
+      },
+      {
+        id: "d5-vera",
+        day: "day5",
+        date: "5 августа",
+        weekday: "Среда",
+        time: "11:00–13:00",
+        title: "Посещение ДСО «Вера»",
+        place: "с. Верхнетроицкое, ул. Базарная, 41",
+        participants: [
+          "bitova",
+          "karanevskaya",
+          "portnyagina",
+          "solomanidina",
+          "gareeva"
+        ],
+        badge: "Состав группы уточняется",
+        badgeType: "warning",
+        general:
+          "Параллельное посещение отдельной группой экспертов.",
+        task:
+          "Не считать своё участие подтверждённым до распределения групп."
+      },
+      {
+        id: "d5-mizgel",
+        day: "day5",
+        date: "5 августа",
+        weekday: "Среда",
+        time: "15:00–18:00",
+        title: "Работа в ДСО «Мизгел»",
+        place: "с. Сергеевка, ул. Санаторная, 12",
+        participants: fieldGroup,
+        general:
+          "Заключительное выездное посещение дня.",
+        task:
+          "После визита проверить место и время дальнейшего сбора."
+      },
+      {
+        id: "d5-newarrivals",
+        day: "day5",
+        date: "5 августа",
+        weekday: "Среда",
+        time: "В течение дня",
+        title: "Прибытие дополнительной группы экспертов",
+        place: "Уфа",
+        participants: [
+          "andrev",
+          "soloveva",
+          "sisneva",
+          "kantor",
+          "shalkovskaya",
+          "bakulina"
+        ],
+        badge: "Билеты и трансферы уточнить",
+        badgeType: "warning",
+        general:
+          "Прибытие экспертов для участия в программе 6–7 августа.",
+        task:
+          "Передать организаторам точное время прибытия."
+      },
+
+      {
+        id: "d6-tech",
+        day: "day6",
+        date: "6 августа",
+        weekday: "Четверг",
+        time: "До 09:15",
+        title: "Подготовка площадки",
+        place: "РГЦ «Именлек»",
+        participants: ["dautova", "bitova", "fadina", "gareeva"],
+        badge: "Оргкоманда",
+        badgeType: "organizer",
+        general:
+          "Проверка залов перед началом программы.",
+        task:
+          "Остальным участникам прибыть ко времени регистрации, сообщённому организаторами."
+      },
+      {
+        id: "d6-opening",
+        day: "day6",
+        date: "6 августа",
+        weekday: "Четверг",
+        time: "10:00–10:30",
+        title: "Открытие семинара",
+        place: "Главный зал",
+        participants: seminarGroup,
+        general:
+          "Приветствие, цели развития стационарных организаций и представление проекта.",
+        task:
+          "Занять место заранее и перевести телефон в беззвучный режим."
+      },
+      {
+        id: "d6-morning",
+        day: "day6",
+        date: "6 августа",
+        weekday: "Четверг",
+        time: "10:30–13:30",
+        title: "Два параллельных семинара",
+        place: "Два зала",
+        participants: seminarGroup,
+        general:
+          "«Путешествие» в отделение интенсивного ухода и недостаточность питания. Группы меняются.",
+        task:
+          "Следовать распределению по группам и переходить в другой зал по команде организаторов."
+      },
+      {
+        id: "d6-afternoon",
+        day: "day6",
+        date: "6 августа",
+        weekday: "Четверг",
+        time: "14:30–16:00",
+        title: "Социальная занятость / психиатрическое лечение",
+        place: "Два параллельных зала",
+        participants: seminarGroup,
+        general:
+          "Участники выбирают секцию в зависимости от должности и профессиональных задач.",
+        task:
+          "Заранее уточнить, в какой секции необходимо участвовать."
+      },
+      {
+        id: "d6-discussion",
+        day: "day6",
+        date: "6 августа",
+        weekday: "Четверг",
+        time: "16:00–17:00",
+        title: "Дискуссия «Личность и личное»",
+        place: "Главный зал",
+        participants: seminarGroup,
+        general:
+          "Личные вещи, приватность, интимность, свобода передвижения и пространство.",
+        task:
+          "Подготовить примеры и вопросы из практики учреждения."
+      },
+      {
+        id: "d6-groups",
+        day: "day6",
+        date: "6 августа",
+        weekday: "Четверг",
+        time: "17:00–18:00",
+        title: "Работа в трёх группах",
+        place: "Три рабочие зоны",
+        participants: seminarGroup,
+        general:
+          "Медицина и реабилитация; социализация; осуществление и защита прав.",
+        task:
+          "Уточнить свою группу и участвовать в формулировке запросов к ведомствам."
+      },
+
+      {
+        id: "d7-case",
+        day: "day7",
+        date: "7 августа",
+        weekday: "Пятница",
+        time: "09:00–10:30",
+        title: "Интерактивный семинар «Работа со случаем»",
+        place: "Главный зал",
+        participants: seminarGroup,
+        general:
+          "Работа с комплексным случаем и обсуждение вклада различных служб.",
+        task:
+          "Быть готовым к работе в мини-группах."
+      },
+      {
+        id: "d7-workshops",
+        day: "day7",
+        date: "7 августа",
+        weekday: "Пятница",
+        time: "11:00–14:00",
+        title: "Два параллельных мастер-класса",
+        place: "Два зала",
+        participants: seminarGroup,
+        general:
+          "Психосоциальная реабилитация и средства альтернативной коммуникации. Группы меняются.",
+        task:
+          "Следовать распределению и сохранить раздаточные материалы."
+      },
+      {
+        id: "d7-strategy",
+        day: "day7",
+        date: "7 августа",
+        weekday: "Пятница",
+        time: "15:00–17:00",
+        title: "Межведомственная стратегическая сессия",
+        place: "Главный зал",
+        participants: seminarGroup,
+        badge: "Общий итог",
+        badgeType: "important",
+        general:
+          "Обсуждение запросов учреждений и обязательств региона на ближайшие три года.",
+        task:
+          "Участвовать в обсуждении и зафиксировать важные договорённости."
+      },
+      {
+        id: "d7-departures",
+        day: "day7",
+        date: "7 августа",
+        weekday: "Пятница",
+        time: "Уточняется",
+        title: "Отъезд части экспертов",
+        place: "Аэропорт / вокзал Уфы",
+        participants: [
+          "varaeva",
+          "portnyagina",
+          "solomanidina",
+          "karanevskaya",
+          "sisneva",
+          "soloveva"
+        ],
+        badge: "Трансферы уточнить",
+        badgeType: "warning",
+        general:
+          "Время отъезда необходимо сопоставить с окончанием стратегической сессии.",
+        task:
+          "Передать организаторам данные билета и проверить время трансфера."
+      },
+
+      {
+        id: "d8-andrev",
+        day: "day8",
+        date: "8 августа",
+        weekday: "Суббота",
+        time: "Уточняется",
+        title: "Отъезд Андрев Л.",
+        place: "Аэропорт / вокзал Уфы",
+        participants: ["andrev"],
+        badge: "Трансфер уточнить",
+        badgeType: "warning",
+        general:
+          "В исходном плане на 8 августа указан отъезд Лены Андрев.",
+        task:
+          "Проверить билет и время выезда."
+      },
+      {
+        id: "d8-reserve",
+        day: "day8",
+        date: "8 августа",
+        weekday: "Суббота",
+        time: "По согласованию",
+        title: "Резервный день",
+        place: "Уфа",
+        participants: [
+          "dautova",
+          "bitova",
+          "fadina",
+          "gareeva",
+          "kantor",
+          "shalkovskaya",
+          "beregovaya"
+        ],
+        badge: "Программа не подтверждена",
+        badgeType: "warning",
+        general:
+          "Дополнительная программа на этот день в исходном плане не определена.",
+        task:
+          "Ориентироваться на сообщения организаторов."
+      },
+
+      {
+        id: "d9-dautova",
+        day: "day9",
+        date: "9 августа",
+        weekday: "Воскресенье",
+        time: "Уточняется",
+        title: "Отъезд Даутовой Н.Р.",
+        place: "Уфа — Москва",
+        participants: ["dautova"],
+        badge: "Билет уточнить",
+        badgeType: "warning",
+        general:
+          "Время и вид транспорта должны быть подтверждены.",
+        task:
+          "Проверить билет, трансфер и сохранность рабочих материалов."
+      }
+    ];
+
+    const presentationRows = [
+      [
+        "Проект «Путь к достойной жизни» и цели семинара",
+        "6 августа, 10:17–10:23",
+        "Битова А.Л.",
+        "7 минут",
+        "В работе"
+      ],
+      [
+        "Социальная занятость и трудоустройство",
+        "6 августа, 14:30–16:00",
+        "Битова А.Л., Портнягина Т.А., Караневская О.В., Шалковская О.В.",
+        "Секция",
+        "В работе"
+      ],
+      [
+        "Межведомственная стратегическая сессия",
+        "7 августа, 15:00–17:00",
+        "Битова А.Л. и модераторы",
+        "Общий зал",
+        "В работе"
+      ],
+      [
+        "Недостаточность питания",
+        "6 августа, 10:30–13:30",
+        "Вараева Ю.Р., Битова А.Л.",
+        "Семинар",
+        "Уточнить"
+      ],
+      [
+        "Амбулаторное психиатрическое лечение",
+        "6 августа, 14:30–16:00",
+        "Соловьева Н.В., Сиснева М.Е., Кантор П.Ю.",
+        "Семинар",
+        "Уточнить"
+      ],
+      [
+        "Работа со случаем",
+        "7 августа, 09:00–10:30",
+        "Сиснева М.Е.",
+        "Семинар",
+        "Уточнить"
+      ],
+      [
+        "АДК, визуализация и наглядность",
+        "7 августа, 11:00–14:00",
+        "Караневская О.В.",
+        "Мастер-класс",
+        "Уточнить"
+      ]
+    ];
+
+    const checklistGroups = [
+      {
+        id: "all",
+        title: "Для всех участников",
+        tag: "all",
+        items: [
+          "Проверить билеты и маршрут поездки.",
+          "Сохранить контакты организаторов и водителя.",
+          "Взять паспорт и необходимые документы.",
+          "Сообщить организаторам о диете и специальных потребностях.",
+          "Иметь удобную одежду и обувь для выездных посещений.",
+          "Взять личные лекарства.",
+          "Проверять время сбора на следующий день.",
+          "Соблюдать согласованный порядок фото- и видеосъёмки."
+        ]
+      },
+      {
+        id: "speaker",
+        title: "Для ведущих и спикеров",
+        tag: "speaker",
+        items: [
+          "Передать финальную презентацию техническому специалисту.",
+          "Прислать файл не позднее вечера 5 августа.",
+          "Сообщить, нужны ли звук, видео или интернет.",
+          "Проверить правильность фамилии, должности и темы.",
+          "Иметь презентацию в PowerPoint и PDF.",
+          "Передать раздаточные материалы и инструкции для групп.",
+          "Уточнить продолжительность выступления."
+        ]
+      },
+      {
+        id: "organizer",
+        title: "Для организаторов",
+        tag: "organizer",
+        items: [
+          "Подтвердить размещение и распределение по номерам.",
+          "Подтвердить трансферы всех участников.",
+          "Собрать контакты принимающих учреждений.",
+          "Подтвердить список участников семинара.",
+          "Распределить участников по параллельным группам.",
+          "Подготовить программу, бейджи и печатные материалы.",
+          "Подтвердить питание и ранние завтраки.",
+          "Создать канал в MAX и информационный лэндинг."
+        ]
+      },
+      {
+        id: "technical",
+        title: "Для технической команды",
+        tag: "technical",
+        items: [
+          "Проверить два проектора и два экрана.",
+          "Подготовить основной и резервный ноутбук.",
+          "Подготовить кликеры и запасные батарейки.",
+          "Взять переходники HDMI, USB-C и VGA.",
+          "Проверить микрофоны и звук.",
+          "Проверить интернет и мобильный резерв.",
+          "Собрать презентации в порядке показа.",
+          "Создать резервные копии на двух флешках и в облаке.",
+          "Проверить флипчарты, маркеры и стикеры.",
+          "Проверить специальное оборудование для тренинга «Путешествие»."
+        ]
+      }
+    ];
+
     const navigationGroups = [
       {
         title: "Обзор",
         items: [
-          ["home", "Главная"]
+          ["home", "Главная"],
+          ["program", "Общая программа"],
+          ["my-program", "Моя программа"]
         ]
       },
       {
-        title: "План по дням",
+        title: "По дням",
         items: [
           ["day3", "3 августа"],
           ["day4", "4 августа"],
@@ -769,737 +1690,59 @@
         ]
       },
       {
-        title: "Организация",
+        title: "Материалы",
         items: [
           ["presentations", "Презентации"],
           ["participants", "Участники"],
           ["contacts", "Контакты"],
-          ["tech", "Технический чек-лист"],
-          ["questions", "Уточнения"],
-          ["packing", "Вещи"]
+          ["checklists", "Чек-листы"],
+          ["questions", "Что уточнить"]
         ]
       }
     ];
 
-    const dayPages = {
-      day3: {
-        weekday: "Понедельник",
-        title: "3 августа",
-        description:
-          "Перелёт, первое посещение площадки и размещение.",
+    function getSelectedParticipantId() {
+      return (
+        localStorage.getItem("bashkortostan-selected-participant") ||
+        "all"
+      );
+    }
 
-        note:
-          "Номер рейса SU 1234 подтверждён. Перед поездкой остаётся проверить отсутствие изменений в расписании и терминале.",
+    function getSelectedParticipant() {
+      const id = getSelectedParticipantId();
 
-        events: [
-          {
-            time: "09:00, мск",
-            title: "Сбор группы в аэропорту",
-            description:
-              "Шереметьево, терминал B.",
-            badge: "Сбор группы",
-            confirmed: true,
-            task:
-              "Приехать к 09:00, найти группу, проверить документы и багаж."
-          },
-          {
-            time: "11:40, мск",
-            title: "Вылет в Уфу",
-            description:
-              "Аэрофлот, рейс SU 1234. Шереметьево, терминал B.",
-            badge: "Рейс подтверждён",
-            confirmed: true,
-            task:
-              "Проверить наличие презентаций на ноутбуке и резервных носителях."
-          },
-          {
-            time: "15:00, Уфа",
-            title: "Прибытие Портнягиной Т.А.",
-            description:
-              "Рейс S7-5045 Новосибирск — Уфа.",
-            badge: "Трансфер",
-            warning: true,
-            task:
-              "Сверить контакт встречающего и данные автомобиля."
-          },
-          {
-            time: "15:50, Уфа",
-            title: "Прибытие основной группы",
-            description:
-              "Аэрофлот, рейс SU 1234 Москва — Уфа.",
-            badge: "Рейс подтверждён",
-            confirmed: true,
-            task:
-              "Проверить получение багажа и общий сбор группы."
-          },
-          {
-            time: "16:30–18:00",
-            title: "Посещение РГЦ «Именлек»",
-            description:
-              "Уфа, ул. Рихарда Зорге, 71/2.",
-            badge: "Осмотр площадки",
-            task:
-              "Проверить два зала, проекторы, экраны, звук, интернет и доступ."
-          },
-          {
-            time: "Уточнить",
-            title: "Прибытие Соломанидиной О.Ю.",
-            description:
-              "Железнодорожный вокзал Уфы.",
-            badge: "Нужен билет",
-            warning: true,
-            task:
-              "Передать время прибытия водителю и организаторам."
-          },
-          {
-            time: "После 18:00",
-            title: "Заселение",
-            description:
-              "Эко-усадьба «Гнездо»? / гостиница в Уфе.",
-            badge: "Не подтверждено",
-            warning: true,
-            task:
-              "Проверить бронь, распределение по номерам, питание и ранний выезд."
-          }
-        ],
+      return (
+        participants.find(person => person.id === id) ||
+        participants[0]
+      );
+    }
 
-        checklist: [
-          "Скачать билеты и маршрут-квитанции на телефон.",
-          "Приехать в Шереметьево к 09:00.",
-          "Получить телефон водителя.",
-          "Получить контакт ответственного за площадку.",
-          "Проверить наличие двух залов и двух комплектов оборудования.",
-          "Подтвердить размещение и ранний завтрак."
-        ]
-      },
+    function participantName(id) {
+      return (
+        participants.find(person => person.id === id)?.name ||
+        id
+      );
+    }
 
-      day4: {
-        weekday: "Вторник",
-        title: "4 августа",
-        description:
-          "Кумертау и Ишимбай: выездные посещения и фиксация наблюдений.",
-
-        events: [
-          {
-            time: "07:00",
-            title: "Выезд",
-            description:
-              "Из места размещения.",
-            task:
-              "Проверить заряд техники, комплект материалов, воду и связь с водителем."
-          },
-          {
-            time: "10:00–13:00",
-            title: "ДСО «Южный»",
-            description:
-              "г. Кумертау, с. Маячный, ул. Ленина, 22.",
-            task:
-              "Фотофиксация по согласованным правилам, сбор технических и организационных наблюдений."
-          },
-          {
-            time: "14:00–15:00",
-            title: "Обсуждение и обед",
-            description:
-              "Место уточняется.",
-            task:
-              "Собрать заметки, решения и вопросы по итогам первого визита."
-          },
-          {
-            time: "15:00–18:30",
-            title: "ДСО «Добрые сердца»",
-            description:
-              "г. Ишимбай, ул. Северная, 1А.",
-            badge: "Уточнить интервалы",
-            warning: true,
-            task:
-              "Разделить время переезда и фактическое время работы в учреждении."
-          },
-          {
-            time: "Около 20:00",
-            title: "Возвращение",
-            description:
-              "Место размещения.",
-            task:
-              "Скопировать фотографии и заметки, зарядить технику."
-          }
-        ]
-      },
-
-      day5: {
-        weekday: "Среда",
-        title: "5 августа",
-        description:
-          "Туймазинский район, Буздяк и финальная техническая подготовка семинара.",
-
-        note:
-          "К вечеру должны быть готовы три основные презентации, общая заставка, резервные копии и печатные материалы.",
-
-        events: [
-          {
-            time: "07:00–09:30",
-            title: "Переезд",
-            description:
-              "Туймазинский район.",
-            task:
-              "Проверить материалы и связь с принимающей стороной."
-          },
-          {
-            time: "09:30–13:00",
-            title: "ДСО «Планета детства»",
-            description:
-              "с. Серафимовский, ул. 55-летия Победы.",
-            badge: "Состав групп",
-            warning: true,
-            task:
-              "Уточнить деление участников на два параллельных выезда."
-          },
-          {
-            time: "11:00–13:00",
-            title: "ДСО «Вера»",
-            description:
-              "с. Верхнетроицкое, ул. Базарная, 41.",
-            task:
-              "Получить точный состав группы и данные транспорта."
-          },
-          {
-            time: "13:00–14:00",
-            title: "Обсуждение итогов и обед",
-            description:
-              "Место уточняется.",
-            task:
-              "Собрать материалы двух групп в единый комплект."
-          },
-          {
-            time: "15:00–18:00",
-            title: "ДСО «Мизгел»",
-            description:
-              "с. Сергеевка, ул. Санаторная, 12.",
-            task:
-              "Проверить, что все презентации есть на ноутбуке, флешках и в облаке."
-          },
-          {
-            time: "В течение дня",
-            title: "Прибытие дополнительных экспертов",
-            description:
-              "Андрев Л., Соловьева Н.В., Сиснева М.Е., Кантор П.Ю., Шалковская О.В., Бакулина Е.Г.",
-            task:
-              "Собрать данные прибытия, трансферы, размещение и технические потребности."
-          },
-          {
-            time: "После 20:00",
-            title: "Финальная техническая сверка",
-            description:
-              "Площадка семинара / дистанционно.",
-            badge: "Критично",
-            important: true,
-            task:
-              "Проверить файлы, ноутбуки, проекторы, звук, кликеры, переходники и печать."
-          }
-        ]
-      },
-
-      day6: {
-        weekday: "Четверг",
-        title: "6 августа",
-        description:
-          "Первый день обучающего семинара в РГЦ «Именлек».",
-
-        events: [
-          {
-            time: "До 09:15",
-            title: "Проверка площадки",
-            description:
-              "Основной и параллельные залы.",
-            badge: "Критично",
-            important: true,
-            task:
-              "Запустить оборудование, проверить звук, кликеры, флипчарты и маркеры."
-          },
-          {
-            time: "10:00–10:10",
-            title: "Приветственная часть",
-            description:
-              "О.Н. Кабанова.",
-            task:
-              "Открыть заставку, контролировать тайминг и переход."
-          },
-          {
-            time: "10:10–10:17",
-            title: "Цели развития стационарных организаций",
-            description:
-              "Е.Г. Бакулина.",
-            task:
-              "Запустить презентацию и проверить резервную копию."
-          },
-          {
-            time: "10:17–10:23",
-            title: "Проект «Путь к достойной жизни»",
-            description:
-              "А.Л. Битова.",
-            badge: "Презентация № 1",
-            task:
-              "Слайды на 7 минут, переключение и визуальный таймер."
-          },
-          {
-            time: "10:23–10:30",
-            title: "Выступление Е.Ю. Береговой",
-            description:
-              "Тема уточняется.",
-            badge: "Нужен файл",
-            warning: true,
-            task:
-              "Получить тему и презентацию до начала семинара."
-          },
-          {
-            time: "10:30–13:30",
-            title: "Два параллельных семинара",
-            description:
-              "«Путешествие» в отделение интенсивного ухода и недостаточность питания.",
-            task:
-              "Поддерживать два зала и организовать смену групп."
-          },
-          {
-            time: "13:30–14:30",
-            title: "Обед",
-            description:
-              "Место уточняется.",
-            task:
-              "Проверить послеобеденные презентации и расстановку залов."
-          },
-          {
-            time: "14:30–16:00",
-            title: "Занятость / психиатрия",
-            description:
-              "Два параллельных семинара.",
-            badge: "Презентация № 2",
-            task:
-              "Запустить секцию по социальной занятости и контролировать второй зал."
-          },
-          {
-            time: "16:00–17:00",
-            title: "Дискуссия «Личность и личное»",
-            description:
-              "Общий зал.",
-            task:
-              "Подготовить микрофоны, вопросы на экране и таймер."
-          },
-          {
-            time: "17:00–18:00",
-            title: "Три рабочие группы",
-            description:
-              "Медицина и реабилитация; социализация; осуществление и защита прав.",
-            task:
-              "Раздать шаблоны, обеспечить флипчарты и сфотографировать итоги."
-          }
-        ]
-      },
-
-      day7: {
-        weekday: "Пятница",
-        title: "7 августа",
-        description:
-          "Второй день семинара, стратегическая сессия и часть отъездов.",
-
-        events: [
-          {
-            time: "До 08:30",
-            title: "Техническая проверка",
-            description:
-              "Основной и параллельные залы.",
-            badge: "Критично",
-            important: true,
-            task:
-              "Открыть кейс и проверить все презентации дня."
-          },
-          {
-            time: "09:00–10:30",
-            title: "«Работа со случаем»",
-            description:
-              "М.Е. Сиснёва.",
-            task:
-              "Подготовить раздаточный кейс, таймер, микрофон и фиксацию результатов."
-          },
-          {
-            time: "10:30–11:00",
-            title: "Перерыв",
-            description:
-              "Перестройка залов.",
-            task:
-              "Подготовить два параллельных пространства для мастер-классов."
-          },
-          {
-            time: "11:00–14:00",
-            title: "Два мастер-класса",
-            description:
-              "Психосоциальная реабилитация и альтернативная коммуникация.",
-            task:
-              "Поддерживать презентации, раздаточные материалы и смену групп."
-          },
-          {
-            time: "14:00–15:00",
-            title: "Обед",
-            description:
-              "Место уточняется.",
-            task:
-              "Проверить презентацию стратегической сессии."
-          },
-          {
-            time: "15:00–17:00",
-            title: "Стратегическая сессия",
-            description:
-              "Межведомственное взаимодействие.",
-            badge: "Презентация № 3",
-            task:
-              "Запустить материалы и фиксировать обязательства региона."
-          },
-          {
-            time: "После 17:00",
-            title: "Завершение семинара",
-            description:
-              "Сбор оборудования и файлов.",
-            task:
-              "Сделать резервные копии и сфотографировать флипчарты."
-          },
-          {
-            time: "Уточнить",
-            title: "Отъезд части экспертов",
-            description:
-              "Аэропорт / вокзал Уфы.",
-            badge: "Сопоставить с 17:00",
-            warning: true,
-            task:
-              "Не допустить пересечения ранних трансферов с финалом сессии."
-          }
-        ]
-      },
-
-      day8: {
-        weekday: "Суббота",
-        title: "8 августа",
-        description:
-          "Резервный день, разбор материалов и отъезд Лены Андрев.",
-
-        note:
-          "В исходном плане на этот день указан только отъезд Лены Андрев. Остальная программа требует подтверждения.",
-
-        events: [
-          {
-            time: "Утро",
-            title: "Сбор материалов",
-            description:
-              "Презентации, фотографии, флипчарты, списки и заметки.",
-            badge: "Рабочий резерв",
-            warning: true,
-            task:
-              "Создать полный комплект итоговых материалов."
-          },
-          {
-            time: "Днём",
-            title: "Краткий разбор итогов",
-            description:
-              "Оставшиеся эксперты и организаторы.",
-            task:
-              "Создать папку «Итоги» и перечень договорённостей."
-          },
-          {
-            time: "Уточнить",
-            title: "Отъезд Андрев Л.",
-            description:
-              "Аэропорт / вокзал Уфы.",
-            task:
-              "Проверить билет, трансфер и передачу материалов."
-          },
-          {
-            time: "Вечер",
-            title: "Подготовка к отъезду",
-            description:
-              "Даутова Н.Р.",
-            task:
-              "Проверить билет, багаж, заряд техники и резервные копии."
-          }
-        ]
-      },
-
-      day9: {
-        weekday: "Воскресенье",
-        title: "9 августа",
-        description:
-          "Отъезд Даутовой Н.Р. и передача итоговых материалов.",
-
-        events: [
-          {
-            time: "Уточнить",
-            title: "Выезд из места размещения",
-            description:
-              "Уфа.",
-            task:
-              "Заложить время на дорогу и регистрацию."
-          },
-          {
-            time: "Уточнить",
-            title: "Регистрация и посадка",
-            description:
-              "Аэропорт или железнодорожный вокзал.",
-            badge: "Нужен билет",
-            warning: true,
-            task:
-              "Иметь офлайн-копии документов и держать технику в ручной клади."
-          },
-          {
-            time: "После прибытия",
-            title: "Передача итоговых материалов",
-            description:
-              "Москва / облачная папка.",
-            task:
-              "Разложить файлы по папкам: презентации, фото, документы, итоги групп и контакты."
-          }
-        ]
+    function participantNames(ids) {
+      if (!ids || !ids.length) {
+        return "Все участники";
       }
-    };
 
-    const presentationRows = [
-      [
-        "1",
-        "Проект «Путь к достойной жизни» и цели семинара",
-        "6 августа, 10:17–10:23",
-        "Битова А.Л.",
-        "Презентация на 7 минут: проект, цели, задачи и ожидаемый результат.",
-        "В работе"
-      ],
-      [
-        "2",
-        "Социальная занятость и трудоустройство",
-        "6 августа, 14:30–16:00",
-        "Битова А.Л., Портнягина Т.А., Караневская О.В., Шалковская О.В.",
-        "План секции, ключевые тезисы, примеры и вопросы для обсуждения.",
-        "В работе"
-      ],
-      [
-        "3",
-        "Межведомственная стратегическая сессия",
-        "7 августа, 15:00–17:00",
-        "Битова А.Л. и модераторы",
-        "Исследование, запросы учреждений и шаблон обязательств региона.",
-        "В работе"
-      ],
-      [
-        "4",
-        "Недостаточность питания",
-        "6 августа, утро",
-        "Вараева Ю.Р., Битова А.Л.",
-        "Получить финальный файл ведущих.",
-        "Уточнить"
-      ],
-      [
-        "5",
-        "Амбулаторное психиатрическое лечение",
-        "6 августа, 14:30–16:00",
-        "Соловьева Н.В., Сиснева М.Е., Кантор П.Ю.",
-        "Получить слайды и порядок выступлений.",
-        "Уточнить"
-      ],
-      [
-        "6",
-        "Работа со случаем",
-        "7 августа, 09:00–10:30",
-        "Сиснева М.Е.",
-        "Кейс, инструкции группам и финальный вопрос.",
-        "Уточнить"
-      ],
-      [
-        "7",
-        "АДК, визуализация и наглядность",
-        "7 августа, 11:00–14:00",
-        "Караневская О.В.",
-        "Презентация, кейсы и раздаточные материалы.",
-        "Уточнить"
-      ],
-      [
-        "8",
-        "Общая заставка и технические слайды",
-        "6–7 августа",
-        "Организаторы",
-        "Программа, перерывы, переходы между залами и QR-коды.",
-        "Не начато"
-      ]
-    ];
+      if (ids.length > 8) {
+        return "Все участники семинара";
+      }
 
-    const participantRows = [
-      [
-        "Битова А.Л.",
-        "РБОО «ЦЛП»",
-        "3 августа",
-        "Уточнить",
-        "Проект, занятость, дискуссии, стратегия"
-      ],
-      [
-        "Караневская О.В.",
-        "Педагог-дефектолог",
-        "3 августа",
-        "7 августа",
-        "Занятость, мастер-класс АДК"
-      ],
-      [
-        "Даутова Н.Р.",
-        "Технический специалист",
-        "3 августа",
-        "9 августа",
-        "Техническое сопровождение всей поездки"
-      ],
-      [
-        "Вараева Ю.Р.",
-        "Врач-эндокринолог",
-        "3 августа",
-        "7 августа",
-        "Семинар по питанию"
-      ],
-      [
-        "Береговая Е.Б.?",
-        "БФ «Образ жизни»",
-        "3 августа?",
-        "Уточнить",
-        "Выступление, дискуссия, стратегия"
-      ],
-      [
-        "Зельдин Л.М.",
-        "Эксперт",
-        "3 августа",
-        "Уточнить",
-        "Выездные посещения"
-      ],
-      [
-        "Фадина А.К.",
-        "РБОО «ЦЛП»",
-        "3 августа",
-        "Уточнить",
-        "Визиты, группа по социализации"
-      ],
-      [
-        "Портнягина Т.А.",
-        "БФ «Старость в радость»",
-        "3 августа",
-        "7 августа",
-        "Тренинг «Путешествие», занятость"
-      ],
-      [
-        "Соломанидина О.Ю.",
-        "Эксперт",
-        "3 августа, поезд",
-        "7 августа",
-        "Визиты, группа по социализации"
-      ],
-      [
-        "Гареева А.Р.",
-        "БОФ «Мархамат»",
-        "На месте",
-        "Уточнить",
-        "Дискуссия, права, стратегия"
-      ],
-      [
-        "Андрев Л.",
-        "Эксперт по уходу",
-        "5 августа",
-        "8 августа",
-        "Тренинг «Путешествие»"
-      ],
-      [
-        "Соловьева Н.В.",
-        "Врач-психиатр",
-        "5 августа",
-        "7 августа",
-        "Психиатрическая секция"
-      ],
-      [
-        "Сиснева М.Е.",
-        "Клинический психолог",
-        "5 августа",
-        "7 августа",
-        "Психиатрия, кейс, тренинг"
-      ],
-      [
-        "Кантор П.Ю.",
-        "РБОО «ЦЛП», юрист",
-        "5 августа",
-        "14 августа?",
-        "Психиатрия, права"
-      ],
-      [
-        "Шалковская О.В.",
-        "СФИ / БФ «Жизненный путь»",
-        "5 августа",
-        "14 августа?",
-        "Занятость, права"
-      ],
-      [
-        "Бакулина Е.Г.",
-        "Минтруд России",
-        "5 августа",
-        "Уточнить",
-        "Открытие, дискуссия, стратегия"
-      ]
-    ];
+      return ids.map(participantName).join(", ");
+    }
 
-    const technicalItems = [
-      "Два проектора и два экрана.",
-      "Основной и резервный ноутбук.",
-      "Два кликера и запасные батарейки.",
-      "Переходники HDMI, USB-C и VGA.",
-      "Удлинители и сетевые фильтры.",
-      "Микрофоны в главном зале.",
-      "Стабильный Wi-Fi и мобильный резерв.",
-      "Не менее трёх флипчартов, желательно пять.",
-      "Маркеры, стикеры, бумага и ручки.",
-      "Таймер, видимый ведущим.",
-      "Многофункциональная четырёхсекционная кровать.",
-      "Четыре маленькие подушки.",
-      "Кресло-коляска с откидными подлокотниками.",
-      "Прямая и полукруглая доски для пересаживания.",
-      "Комплект скользящих простыней.",
-      "Прикроватный столик.",
-      "Общая папка презентаций.",
-      "Две флешки и облачная резервная копия.",
-      "Программа и список участников.",
-      "Распределение участников по группам.",
-      "Кейс и шаблоны рабочих групп.",
-      "QR-код, канал в MAX и лэндинг семинара."
-    ];
+    function eventIsRelevant(event, participantId) {
+      if (participantId === "all") {
+        return true;
+      }
 
-    const packingGroups = {
-      "Документы": [
-        "Паспорт.",
-        "Билеты и маршрут-квитанции.",
-        "Ваучер на размещение.",
-        "Командировочные документы.",
-        "Офлайн-копии документов."
-      ],
-
-      "Техника": [
-        "Ноутбук и зарядное устройство.",
-        "Телефон, зарядка и пауэрбанк.",
-        "Переходники HDMI, USB-C и VGA.",
-        "Кликер и запасные батарейки.",
-        "Две флешки.",
-        "Компактный удлинитель."
-      ],
-
-      "Для работы": [
-        "Распечатанный план поездки.",
-        "Список контактов.",
-        "Программа семинара.",
-        "Блокнот, ручки, маркеры и стикеры.",
-        "Папка для документов и бейдж."
-      ],
-
-      "Одежда и личное": [
-        "Удобная одежда для переездов.",
-        "Два деловых комплекта на 6–7 августа.",
-        "Удобная закрытая обувь.",
-        "Ветровка, дождевик или зонт.",
-        "Лекарства и небольшая аптечка.",
-        "Вода и перекус.",
-        "Беруши и маска для сна."
-      ]
-    };
+      return event.participants.includes(participantId);
+    }
 
     function pageHeader(kicker, title, description) {
       return `
@@ -1523,16 +1766,37 @@
       `;
     }
 
-    function createEvents(events) {
+    function createEvents(eventList, showParticipants = true) {
+      if (!eventList.length) {
+        return `
+          <div class="empty-state">
+            Для выбранного участника на этой странице пока нет
+            отдельных событий.
+          </div>
+        `;
+      }
+
       return `
         <div class="timeline">
-          ${events.map(event => `
+          ${eventList.map(event => `
             <article class="event">
-              <time>${event.time}</time>
+              <time>
+                ${event.time}
+              </time>
 
               <div>
                 <h3>${event.title}</h3>
-                <p>${event.description}</p>
+                <p>${event.place}</p>
+
+                ${
+                  showParticipants
+                    ? `
+                      <p class="event-participants">
+                        ${participantNames(event.participants)}
+                      </p>
+                    `
+                    : ""
+                }
               </div>
 
               <div class="event-task">
@@ -1540,44 +1804,21 @@
                   event.badge
                     ? badge(
                         event.badge,
-                        event.confirmed
-                          ? "confirmed"
-                          : event.warning
-                            ? "warning"
-                            : event.important
-                              ? "important"
-                              : ""
+                        event.badgeType || ""
                       )
                     : ""
                 }
 
-                <p>${event.task}</p>
+                <p>${event.general}</p>
+
+                ${
+                  event.task
+                    ? `<p><strong>Важно:</strong> ${event.task}</p>`
+                    : ""
+                }
               </div>
             </article>
           `).join("")}
-        </div>
-      `;
-    }
-
-    function createChecklist(items, prefix) {
-      return `
-        <div class="checklist">
-          ${items.map((item, index) => {
-            const id = `${prefix}-${index + 1}`;
-
-            return `
-              <div class="check-item">
-                <input
-                  id="${id}"
-                  type="checkbox"
-                >
-
-                <label for="${id}">
-                  ${item}
-                </label>
-              </div>
-            `;
-          }).join("")}
         </div>
       `;
     }
@@ -1588,31 +1829,72 @@
           <table>
             <thead>
               <tr>
-                ${headers.map(header => `
-                  <th>${header}</th>
-                `).join("")}
+                ${headers
+                  .map(header => `<th>${header}</th>`)
+                  .join("")}
               </tr>
             </thead>
 
             <tbody>
-              ${rows.map(row => `
-                <tr>
-                  ${row.map(cell => `
-                    <td>${cell}</td>
-                  `).join("")}
-                </tr>
-              `).join("")}
+              ${rows
+                .map(row => `
+                  <tr>
+                    ${row
+                      .map(cell => `<td>${cell}</td>`)
+                      .join("")}
+                  </tr>
+                `)
+                .join("")}
             </tbody>
           </table>
         </div>
       `;
     }
 
+    function checkboxStorageKey(groupId, index) {
+      const participant = getSelectedParticipant();
+
+      return (
+        `bashkortostan-check-` +
+        `${participant.id}-${groupId}-${index}`
+      );
+    }
+
+    function createChecklist(group) {
+      return `
+        <div class="checklist">
+          ${group.items
+            .map((item, index) => {
+              const id =
+                `check-${group.id}-${index}`;
+
+              return `
+                <div class="check-item">
+                  <input
+                    id="${id}"
+                    data-group="${group.id}"
+                    data-index="${index}"
+                    type="checkbox"
+                  >
+
+                  <label for="${id}">
+                    ${item}
+                  </label>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
     function renderHome() {
+      const selected = getSelectedParticipant();
+
       return `
         <section class="hero">
           <p class="page-kicker">
-            План поездки
+            Общая программа поездки
           </p>
 
           <h2>
@@ -1620,9 +1902,9 @@
           </h2>
 
           <p class="hero-text">
-            Рабочий маршрут, программа двухдневного семинара,
-            презентации, техническая подготовка и личный список
-            Даутовой Н.Р.
+            Маршрут экспертной группы, программа семинара
+            6–7 августа, материалы, участники, трансферы
+            и индивидуальные чек-листы.
           </p>
 
           <div class="chips">
@@ -1631,11 +1913,11 @@
             </span>
 
             <span class="chip">
-              Техническое сопровождение
+              Уфа и выездные посещения
             </span>
 
             <span class="chip">
-              Уфа и выездные посещения
+              Двухдневный семинар
             </span>
           </div>
         </section>
@@ -1643,7 +1925,7 @@
         <section class="statistics">
           <div class="statistic">
             <strong>7</strong>
-            <span>дней поездки</span>
+            <span>дней программы</span>
           </div>
 
           <div class="statistic">
@@ -1652,13 +1934,13 @@
           </div>
 
           <div class="statistic">
-            <strong>3</strong>
-            <span>основные презентации</span>
+            <strong>4</strong>
+            <span>выездные площадки</span>
           </div>
 
           <div class="statistic">
             <strong>09:00</strong>
-            <span>сбор в Шереметьево</span>
+            <span>сбор основной группы</span>
           </div>
         </section>
 
@@ -1666,299 +1948,370 @@
           class="grid two"
           style="margin-top: 18px"
         >
-          <article class="card note">
-            <h3>
-              Перелёт 3 августа
-            </h3>
+          <article class="card success">
+            <h3>Выбранный участник</h3>
 
             <p>
-              <strong>09:00</strong> — сбор группы
-              в Шереметьево, терминал B.<br>
-
-              <strong>11:40</strong> — вылет Аэрофлотом,
-              рейс SU 1234.
+              <strong>${selected.name}</strong><br>
+              ${selected.role}
             </p>
+
+            ${
+              selected.id !== "all"
+                ? `
+                  <p>
+                    Прибытие: ${selected.arrival || "уточняется"}<br>
+                    Отъезд: ${selected.departure || "уточняется"}
+                  </p>
+                `
+                : `
+                  <p>
+                    Выберите себя в верхней панели, чтобы увидеть
+                    индивидуальную программу.
+                  </p>
+                `
+            }
           </article>
 
-          <article class="card warning">
-            <h3>
-              Неподтверждённые сведения
-            </h3>
+          <article class="card note">
+            <h3>Основная группа 3 августа</h3>
 
             <p>
-              Часть трансферов, размещение, некоторые отъезды
-              и программа 8 августа требуют подтверждения.
+              <strong>09:00</strong> — сбор в Шереметьево,
+              терминал B.<br>
+
+              <strong>11:40</strong> — вылет рейсом Аэрофлота
+              SU 1234 в Уфу.
             </p>
           </article>
         </section>
 
         <h3 class="section-title">
-          Ключевые задачи Даутовой Н.Р.
+          Разделы сайта
         </h3>
 
         <section class="grid three">
           <article class="card">
-            <h3>Презентации</h3>
+            <h3>Общая программа</h3>
 
             <p>
-              Собрать финальные версии, проверить шрифты,
-              видео, порядок файлов и резервные копии.
+              Все события с 3 по 9 августа в хронологическом
+              порядке.
             </p>
           </article>
 
           <article class="card">
-            <h3>Площадка</h3>
+            <h3>Моя программа</h3>
 
             <p>
-              Проверить проекторы, экраны, звук, интернет,
-              флипчарты и специальное оборудование.
+              События, прибытие и отъезд выбранного участника.
             </p>
           </article>
 
           <article class="card">
-            <h3>Итоги</h3>
+            <h3>Личные чек-листы</h3>
 
             <p>
-              Собрать фотографии флипчартов, материалы групп,
-              контакты и принятые договорённости.
+              Отметки сохраняются отдельно для каждого выбранного
+              участника на этом устройстве.
             </p>
           </article>
         </section>
       `;
     }
 
-    function renderDay(pageName) {
-      const day = dayPages[pageName];
+    function renderProgram() {
+      return `
+        ${pageHeader(
+          "3–9 августа",
+          "Общая программа",
+          "Все известные события поездки в хронологическом порядке."
+        )}
+
+        ${createEvents(events, false)}
+      `;
+    }
+
+    function renderMyProgram() {
+      const selected = getSelectedParticipant();
+
+      if (selected.id === "all") {
+        return `
+          ${pageHeader(
+            "Персональный маршрут",
+            "Моя программа",
+            "Сначала выберите себя в верхней панели."
+          )}
+
+          <div class="empty-state">
+            Сейчас выбрано значение «Все участники».
+            Выберите своё имя, и здесь появится ваша программа.
+          </div>
+        `;
+      }
+
+      const personalEvents =
+        events.filter(event =>
+          eventIsRelevant(event, selected.id)
+        );
 
       return `
         ${pageHeader(
-          day.weekday,
-          day.title,
-          day.description
+          selected.role,
+          selected.name,
+          `Прибытие: ${selected.arrival || "уточняется"}. ` +
+          `Отъезд: ${selected.departure || "уточняется"}.`
         )}
 
-        ${createEvents(day.events)}
+        <article
+          class="card success"
+          style="margin-bottom: 18px"
+        >
+          <h3>Персональная программа</h3>
 
-        ${
-          day.note
-            ? `
-              <article
-                class="card warning"
-                style="margin-top: 18px"
-              >
-                <h3>Важно</h3>
-                <p>${day.note}</p>
-              </article>
-            `
-            : ""
-        }
+          <p>
+            Ниже показаны события, в которых участие
+            ${selected.name} указано в рабочем плане.
+            Распределение по отдельным группам может уточняться.
+          </p>
+        </article>
 
-        ${
-          day.checklist
-            ? `
-              <h3 class="section-title">
-                Задачи дня
-              </h3>
+        ${createEvents(personalEvents, false)}
+      `;
+    }
 
-              ${createChecklist(
-                day.checklist,
-                pageName
-              )}
-            `
-            : ""
-        }
+    function renderDay(dayId) {
+      const selected = getSelectedParticipant();
+      const dayEvents =
+        events.filter(event => event.day === dayId);
+
+      const visibleEvents =
+        selected.id === "all"
+          ? dayEvents
+          : dayEvents.filter(event =>
+              eventIsRelevant(event, selected.id)
+            );
+
+      const dayInfo =
+        events.find(event => event.day === dayId);
+
+      return `
+        ${pageHeader(
+          dayInfo?.weekday || "",
+          dayInfo?.date || "",
+          selected.id === "all"
+            ? "Полная программа дня."
+            : `События для участника: ${selected.name}.`
+        )}
+
+        ${createEvents(
+          visibleEvents,
+          selected.id === "all"
+        )}
       `;
     }
 
     function renderPresentations() {
       const rows = presentationRows.map(row => {
         const copy = [...row];
-        const status = copy[5];
+        const status = copy[4];
 
-        copy[5] =
+        copy[4] =
           status === "В работе"
             ? badge(status, "important")
-            : status === "Уточнить"
-              ? badge(status, "warning")
-              : badge(status);
+            : badge(status, "warning");
 
         return copy;
       });
 
       return `
         ${pageHeader(
-          "Подготовка файлов",
+          "Материалы семинара",
           "Презентации",
-          "Три основных материала и презентации приглашённых экспертов."
+          "Рабочий список материалов, которые должны быть подготовлены к 6–7 августа."
         )}
 
         ${createTable(
           [
-            "№",
             "Материал",
             "Когда",
             "Ведущие",
-            "Что подготовить",
+            "Формат",
             "Статус"
           ],
           rows
         )}
 
-        <h3 class="section-title">
-          Проверка каждого файла
-        </h3>
+        <article
+          class="card note"
+          style="margin-top: 18px"
+        >
+          <h3>Для спикеров</h3>
 
-        ${createChecklist(
-          [
-            "Понятное имя файла с номером по порядку показа.",
-            "Проверены шрифты, видео и внешние ссылки.",
-            "Есть версии PowerPoint и PDF.",
-            "Файл скопирован на ноутбук, две флешки и в облако."
-          ],
-          "presentation"
-        )}
+          <p>
+            Финальный файл необходимо заранее передать
+            техническому специалисту. Желательно иметь версии
+            в PowerPoint и PDF, а видео хранить отдельными файлами.
+          </p>
+        </article>
       `;
     }
 
     function renderParticipants() {
       return `
         ${pageHeader(
-          "Логистика",
+          "Экспертная группа",
           "Участники",
-          "Рабочий список экспертов. Знак вопроса означает, что данные требуют подтверждения."
+          "Состав поездки и ориентировочные даты прибытия и отъезда."
         )}
 
-        ${createTable(
-          [
-            "ФИО",
-            "Роль",
-            "Прибытие",
-            "Отъезд",
-            "Участие"
-          ],
+        <section class="grid three">
+          ${participants
+            .filter(person => person.id !== "all")
+            .map(person => `
+              <article class="person-card">
+                <h3>${person.name}</h3>
 
-          participantRows.map(row =>
-            row.map(cell =>
-              cell === "Даутова Н.Р." ||
-              cell === "9 августа"
-                ? `<strong>${cell}</strong>`
-                : cell
-            )
-          )
-        )}
+                <p class="person-role">
+                  ${person.role}
+                </p>
+
+                <div class="person-meta">
+                  <span>
+                    Прибытие:
+                    ${person.arrival || "уточняется"}
+                  </span>
+
+                  <span>
+                    Отъезд:
+                    ${person.departure || "уточняется"}
+                  </span>
+                </div>
+
+                <div style="margin-top: 13px">
+                  ${person.tags
+                    .map(tag => {
+                      const labels = {
+                        speaker: "Спикер",
+                        organizer: "Оргкоманда",
+                        technical: "Техника",
+                        expert: "Эксперт"
+                      };
+
+                      return badge(
+                        labels[tag] || tag,
+                        tag
+                      );
+                    })
+                    .join(" ")}
+                </div>
+              </article>
+            `)
+            .join("")}
+        </section>
       `;
     }
 
     function renderContacts() {
       return `
         ${pageHeader(
-          "Связь",
+          "Организационная связь",
           "Контакты",
-          "Поля для телефонов и адресов оставлены для заполнения перед поездкой."
+          "Публичная версия не содержит личных телефонных номеров."
         )}
 
         ${createTable(
           [
             "Контакт / объект",
             "Роль",
-            "Телефон",
-            "Адрес / канал",
+            "Адрес",
             "По каким вопросам"
           ],
-
           [
             [
-              "Даутова Н.Р.",
+              "Оргкоманда поездки",
+              "Общая координация",
+              "Контакт публикуется в закрытом канале",
+              "Маршрут, трансферы, размещение"
+            ],
+            [
               "Технический специалист",
-              "—",
-              "—",
-              "Презентации, техника, сбор материалов"
-            ],
-            [
-              "Гареева А.Р.",
-              "Принимающая сторона / эксперт",
-              "—",
-              "Уфа",
-              "Региональная координация и площадка"
-            ],
-            [
-              "Е.Г. Бакулина",
-              "Минтруд России",
-              "—",
-              "—",
-              "Программа и организация семинара"
+              "Даутова Н.Р.",
+              "Контакт публикуется в закрытом канале",
+              "Презентации и оборудование"
             ],
             [
               "РГЦ «Именлек»",
               "Площадка семинара",
-              "—",
               "Уфа, ул. Рихарда Зорге, 71/2",
-              "Залы, оборудование, питание и доступ"
+              "Залы, доступ, питание, оборудование"
+            ],
+            [
+              "Водитель / транспорт",
+              "Трансферы группы",
+              "Контакт публикуется в закрытом канале",
+              "Аэропорт, вокзал и выездные посещения"
             ],
             [
               "Место размещения",
               "Гостиница / эко-усадьба",
-              "—",
-              "Уточнить",
-              "Бронь, номера, питание и ранние выезды"
-            ],
-            [
-              "Водитель",
-              "Трансфер группы",
-              "—",
-              "—",
-              "Аэропорт, вокзал, учреждения и семинар"
-            ],
-            [
-              "Ответственный за зал № 1",
-              "Техническая помощь",
-              "—",
-              "—",
-              "Проектор, экран и звук"
-            ],
-            [
-              "Ответственный за зал № 2",
-              "Техническая помощь",
-              "—",
-              "—",
-              "Проектор, экран и звук"
+              "Уточняется",
+              "Номера, питание и ранние выезды"
             ]
           ]
         )}
+
+        <article
+          class="card warning"
+          style="margin-top: 18px"
+        >
+          <h3>Почему телефонов нет на сайте</h3>
+
+          <p>
+            GitHub Pages является публичным сайтом. Личные номера
+            телефонов безопаснее разместить в закрытом канале
+            участников или в отдельном документе с ограниченным
+            доступом.
+          </p>
+        </article>
       `;
     }
 
-    function renderTech() {
+    function renderChecklists() {
+      const selected = getSelectedParticipant();
+
+      const visibleGroups =
+        selected.id === "all"
+          ? checklistGroups
+          : checklistGroups.filter(group =>
+              group.tag === "all" ||
+              selected.tags.includes(group.tag)
+            );
+
       return `
         ${pageHeader(
-          "Подготовка площадки",
-          "Технический чек-лист",
-          "Отметки сохраняются в браузере на этом устройстве."
+          "Подготовка",
+          "Чек-листы",
+          selected.id === "all"
+            ? "Показаны все категории задач."
+            : `Задачи для участника: ${selected.name}.`
         )}
 
         <div class="toolbar">
           <button
-            class="button"
-            id="print-button"
-            type="button"
-          >
-            Печатать страницу
-          </button>
-
-          <button
-            class="button secondary"
             id="check-all-button"
+            class="button secondary"
             type="button"
           >
             Отметить всё
           </button>
 
           <button
-            class="button danger"
             id="reset-button"
+            class="button danger"
             type="button"
           >
-            Сбросить отметки
+            Сбросить мои отметки
           </button>
         </div>
 
@@ -1976,124 +2329,139 @@
           </div>
         </div>
 
-        ${createChecklist(
-          technicalItems,
-          "tech"
-        )}
-      `;
-    }
-
-    function renderQuestions() {
-      return `
-        ${pageHeader(
-          "Контроль данных",
-          "Список уточнений",
-          "Вопросы сгруппированы по срочности."
-        )}
-
-        <section class="grid three">
-          <article class="card warning">
-            <h3>Критично</h3>
-
-            <ul class="plain-list">
-              <li>Обратный билет Даутовой Н.Р.</li>
-              <li>Размещение и распределение по номерам.</li>
-              <li>Трансферы и телефон водителя.</li>
-              <li>Два комплекта оборудования.</li>
-              <li>Оборудование для тренинга «Путешествие».</li>
-            </ul>
-          </article>
-
-          <article class="card note">
-            <h3>Высокий приоритет</h3>
-
-            <ul class="plain-list">
-              <li>Тема выступления Е.Ю. Береговой.</li>
-              <li>Три основные презентации.</li>
-              <li>Состав группы в Верхнетроицкий.</li>
-              <li>Контакты принимающих площадок.</li>
-              <li>Список участников и распределение по секциям.</li>
-              <li>Время отъезда экспертов 7 августа.</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <h3>Средний приоритет</h3>
-
-            <ul class="plain-list">
-              <li>Программа 8 августа.</li>
-              <li>Питание и особые диеты.</li>
-              <li>Печать, бейджи и сертификаты.</li>
-              <li>Ответственные за канал в MAX и лэндинг.</li>
-              <li>Порядок фотофиксации.</li>
-              <li>Правильное написание имён и должностей.</li>
-            </ul>
-          </article>
-        </section>
-      `;
-    }
-
-    function renderPacking() {
-      return `
-        ${pageHeader(
-          "Личное",
-          "Список вещей",
-          "Комплект Даутовой Н.Р. на 3–9 августа."
-        )}
-
         <section class="grid two">
-          ${Object.entries(packingGroups)
-            .map(([title, items], groupIndex) => `
+          ${visibleGroups
+            .map(group => `
               <article class="card">
-                <h3>${title}</h3>
-
-                ${createChecklist(
-                  items,
-                  `packing-${groupIndex + 1}`
-                )}
+                <h3>${group.title}</h3>
+                ${createChecklist(group)}
               </article>
             `)
             .join("")}
         </section>
 
         <p class="footer-note">
-          Данные чек-листов сохраняются в localStorage браузера.
-          При очистке данных сайта отметки исчезнут.
+          Отметки сохраняются только в браузере на этом устройстве.
+          Другие участники их не видят.
         </p>
+      `;
+    }
+
+    function renderQuestions() {
+      return `
+        ${pageHeader(
+          "Рабочие данные",
+          "Что ещё уточнить",
+          "Неподтверждённые вопросы, которые важны для всех участников."
+        )}
+
+        <section class="grid three">
+          <article class="card warning">
+            <h3>Логистика</h3>
+
+            <ul class="plain-list">
+              <li>Место размещения.</li>
+              <li>Распределение по номерам.</li>
+              <li>Контакт водителя.</li>
+              <li>Все трансферы.</li>
+              <li>Точное время отъездов.</li>
+              <li>Ранние завтраки.</li>
+            </ul>
+          </article>
+
+          <article class="card note">
+            <h3>Семинар</h3>
+
+            <ul class="plain-list">
+              <li>Финальный список участников.</li>
+              <li>Распределение по параллельным секциям.</li>
+              <li>Тема выступления Е.Ю. Береговой.</li>
+              <li>Финальные презентации.</li>
+              <li>Количество печатных материалов.</li>
+              <li>Бейджи и сертификаты.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Выездная программа</h3>
+
+            <ul class="plain-list">
+              <li>Состав группы в Верхнетроицкий.</li>
+              <li>Контакты принимающих учреждений.</li>
+              <li>Порядок фотосъёмки.</li>
+              <li>Программа 8 августа.</li>
+              <li>Отъезд Даутовой Н.Р. 9 августа.</li>
+              <li>Даты отъезда Кантора П.Ю. и Шалковской О.В.</li>
+            </ul>
+          </article>
+        </section>
       `;
     }
 
     const renderers = {
       home: renderHome,
+      program: renderProgram,
+      "my-program": renderMyProgram,
       presentations: renderPresentations,
       participants: renderParticipants,
       contacts: renderContacts,
-      tech: renderTech,
-      questions: renderQuestions,
-      packing: renderPacking
+      checklists: renderChecklists,
+      questions: renderQuestions
     };
+
+    function buildParticipantSelect() {
+      const select =
+        document.getElementById("participant-select");
+
+      select.innerHTML =
+        participants
+          .map(person => `
+            <option value="${person.id}">
+              ${person.name}
+            </option>
+          `)
+          .join("");
+
+      select.value = getSelectedParticipantId();
+
+      select.addEventListener("change", () => {
+        localStorage.setItem(
+          "bashkortostan-selected-participant",
+          select.value
+        );
+
+        openPage(
+          window.location.hash.slice(1) || "home",
+          false
+        );
+      });
+    }
 
     function buildNavigation() {
       const navigation =
         document.getElementById("navigation");
 
       navigation.innerHTML =
-        navigationGroups.map(group => `
-          <div class="navigation-title">
-            ${group.title}
-          </div>
+        navigationGroups
+          .map(group => `
+            <div class="navigation-title">
+              ${group.title}
+            </div>
 
-          <nav class="navigation">
-            ${group.items.map(([page, label]) => `
-              <button
-                type="button"
-                data-page="${page}"
-              >
-                ${label}
-              </button>
-            `).join("")}
-          </nav>
-        `).join("");
+            <nav class="navigation">
+              ${group.items
+                .map(([page, label]) => `
+                  <button
+                    type="button"
+                    data-page="${page}"
+                  >
+                    ${label}
+                  </button>
+                `)
+                .join("")}
+            </nav>
+          `)
+          .join("");
 
       navigation
         .querySelectorAll("[data-page]")
@@ -2104,32 +2472,29 @@
         });
     }
 
-    function saveCheckboxState(checkbox) {
-      localStorage.setItem(
-        `bashkortostan-${checkbox.id}`,
-        checkbox.checked ? "1" : "0"
-      );
-    }
-
     function initialiseCheckboxes() {
       const checkboxes =
         document.querySelectorAll(
-          'input[type="checkbox"]'
+          '.check-item input[type="checkbox"]'
         );
 
       checkboxes.forEach(checkbox => {
-        checkbox.checked =
-          localStorage.getItem(
-            `bashkortostan-${checkbox.id}`
-          ) === "1";
-
-        checkbox.addEventListener(
-          "change",
-          () => {
-            saveCheckboxState(checkbox);
-            updateProgress();
-          }
+        const key = checkboxStorageKey(
+          checkbox.dataset.group,
+          checkbox.dataset.index
         );
+
+        checkbox.checked =
+          localStorage.getItem(key) === "1";
+
+        checkbox.addEventListener("change", () => {
+          localStorage.setItem(
+            key,
+            checkbox.checked ? "1" : "0"
+          );
+
+          updateProgress();
+        });
       });
 
       updateProgress();
@@ -2138,7 +2503,7 @@
     function updateProgress() {
       const checkboxes = [
         ...document.querySelectorAll(
-          'input[id^="tech-"][type="checkbox"]'
+          '.check-item input[type="checkbox"]'
         )
       ];
 
@@ -2146,14 +2511,12 @@
         return;
       }
 
-      const completed =
+      const complete =
         checkboxes.filter(item => item.checked).length;
 
       const percent =
         Math.round(
-          completed /
-          checkboxes.length *
-          100
+          complete / checkboxes.length * 100
         );
 
       const bar =
@@ -2168,77 +2531,71 @@
 
       if (text) {
         text.textContent =
-          `${percent}% · ${completed} из ${checkboxes.length}`;
+          `${percent}% · ${complete} из ${checkboxes.length}`;
       }
     }
 
-    function initialiseTechButtons() {
-      const printButton =
-        document.getElementById("print-button");
-
+    function initialiseChecklistButtons() {
       const checkAllButton =
         document.getElementById("check-all-button");
 
       const resetButton =
         document.getElementById("reset-button");
 
-      if (printButton) {
-        printButton.addEventListener(
-          "click",
-          () => window.print()
-        );
-      }
-
       if (checkAllButton) {
-        checkAllButton.addEventListener(
-          "click",
-          () => {
-            document
-              .querySelectorAll(
-                'input[id^="tech-"]'
-              )
-              .forEach(checkbox => {
-                checkbox.checked = true;
-                saveCheckboxState(checkbox);
-              });
+        checkAllButton.addEventListener("click", () => {
+          document
+            .querySelectorAll(
+              '.check-item input[type="checkbox"]'
+            )
+            .forEach(checkbox => {
+              checkbox.checked = true;
 
-            updateProgress();
-          }
-        );
+              const key = checkboxStorageKey(
+                checkbox.dataset.group,
+                checkbox.dataset.index
+              );
+
+              localStorage.setItem(key, "1");
+            });
+
+          updateProgress();
+        });
       }
 
       if (resetButton) {
-        resetButton.addEventListener(
-          "click",
-          () => {
-            const confirmed =
-              window.confirm(
-                "Сбросить все сохранённые отметки?"
-              );
+        resetButton.addEventListener("click", () => {
+          const selected =
+            getSelectedParticipant();
 
-            if (!confirmed) {
-              return;
-            }
+          const confirmed =
+            window.confirm(
+              `Сбросить отметки участника ${selected.name}?`
+            );
 
-            Object.keys(localStorage)
-              .filter(key =>
-                key.startsWith("bashkortostan-")
-              )
-              .forEach(key =>
-                localStorage.removeItem(key)
-              );
-
-            document
-              .querySelectorAll(
-                'input[type="checkbox"]'
-              )
-              .forEach(checkbox => {
-                checkbox.checked = false;
-              });
-
-            updateProgress();
+          if (!confirmed) {
+            return;
           }
-        );
+
+          const prefix =
+            `bashkortostan-check-${selected.id}-`;
+
+          Object.keys(localStorage)
+            .filter(key => key.startsWith(prefix))
+            .forEach(key =>
+              localStorage.removeItem(key)
+            );
+
+          document
+            .querySelectorAll(
+              '.check-item input[type="checkbox"]'
+            )
+            .forEach(checkbox => {
+              checkbox.checked = false;
+            });
+
+          updateProgress();
+        });
       }
     }
 
@@ -2251,14 +2608,17 @@
 
       const validPage =
         renderers[pageName] ||
-        dayPages[pageName]
+        /^day[3-9]$/.test(pageName)
           ? pageName
           : "home";
 
-      pageElement.innerHTML =
-        dayPages[validPage]
-          ? renderDay(validPage)
-          : renderers[validPage]();
+      if (/^day[3-9]$/.test(validPage)) {
+        pageElement.innerHTML =
+          renderDay(validPage);
+      } else {
+        pageElement.innerHTML =
+          renderers[validPage]();
+      }
 
       document
         .querySelectorAll("[data-page]")
@@ -2288,49 +2648,86 @@
       document.title =
         `${activeButton?.textContent.trim() || "План"} · Башкортостан`;
 
-      document.body.classList.remove(
-        "menu-open"
-      );
+      document.body.classList.remove("menu-open");
 
       window.scrollTo(0, 0);
 
       initialiseCheckboxes();
-      initialiseTechButtons();
+      initialiseChecklistButtons();
     }
 
-    buildNavigation();
-
-    const menuButton =
-      document.getElementById("menu-button");
-
-    menuButton.addEventListener(
-      "click",
-      () => {
-        document.body.classList.toggle(
-          "menu-open"
+    function initialiseGlobalButtons() {
+      document
+        .getElementById("print-top-button")
+        .addEventListener(
+          "click",
+          () => window.print()
         );
-      }
-    );
 
-    document.addEventListener(
-      "click",
-      event => {
-        const menuIsOpen =
-          document.body.classList.contains(
-            "menu-open"
-          );
+      document
+        .getElementById("share-button")
+        .addEventListener(
+          "click",
+          async event => {
+            try {
+              await navigator.clipboard.writeText(
+                window.location.href
+              );
 
-        if (
-          menuIsOpen &&
-          !event.target.closest(".sidebar") &&
-          !event.target.closest("#menu-button")
-        ) {
-          document.body.classList.remove(
-            "menu-open"
-          );
+              const button = event.currentTarget;
+              const oldText = button.textContent;
+
+              button.textContent = "Ссылка скопирована";
+
+              setTimeout(() => {
+                button.textContent = oldText;
+              }, 1700);
+            } catch {
+              window.prompt(
+                "Скопируйте ссылку:",
+                window.location.href
+              );
+            }
+          }
+        );
+
+      document
+        .getElementById("mobile-menu-button")
+        .addEventListener(
+          "click",
+          () => {
+            document.body.classList.toggle(
+              "menu-open"
+            );
+          }
+        );
+
+      document.addEventListener(
+        "click",
+        event => {
+          const isOpen =
+            document.body.classList.contains(
+              "menu-open"
+            );
+
+          if (
+            isOpen &&
+            !event.target.closest(".sidebar") &&
+            !event.target.closest(
+              "#mobile-menu-button"
+            )
+          ) {
+            document.body.classList.remove(
+              "menu-open"
+            );
+          }
         }
-      }
-    );
+      );
+    }
+
+    buildParticipantSelect();
+    buildNavigation();
+    initialiseGlobalButtons();
 
     window.addEventListener(
       "hashchange",
