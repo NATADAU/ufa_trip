@@ -105,8 +105,8 @@
 
     .brand h1 {
       margin: 8px 0 5px;
-      font-size: 35px;
-      line-height: 1;
+      font-size: 29px;
+      line-height: 1.05;
     }
 
     .brand p {
@@ -162,7 +162,7 @@
       display: none;
     }
 
-    /* Основное содержимое */
+    /* Основная часть */
 
     main {
       min-width: 0;
@@ -187,10 +187,12 @@
       }
     }
 
+    /* Главная заставка */
+
     .hero {
       position: relative;
       overflow: hidden;
-      padding: clamp(32px, 5vw, 64px);
+      padding: clamp(32px, 5vw, 62px);
       border-radius: 30px;
       color: var(--white);
       background: linear-gradient(135deg, var(--navy), var(--teal));
@@ -212,14 +214,20 @@
       color: var(--yellow);
     }
 
+    /*
+      Размер заголовка уменьшен:
+      раньше максимальный размер был 82 px,
+      теперь — 58 px.
+    */
+
     .hero h2 {
       position: relative;
       z-index: 1;
       max-width: 850px;
       margin: 0;
-      font-size: clamp(43px, 7vw, 82px);
-      line-height: 0.98;
-      letter-spacing: -0.045em;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
     }
 
     .hero-text {
@@ -270,6 +278,13 @@
       background: var(--yellow-light);
     }
 
+    .badge.confirmed {
+      color: #2f6840;
+      background: var(--green-light);
+    }
+
+    /* Заголовки страниц */
+
     .page-header {
       margin-bottom: 24px;
     }
@@ -282,9 +297,9 @@
     .page-header h2 {
       margin: 0;
       color: var(--navy);
-      font-size: clamp(36px, 5vw, 60px);
+      font-size: clamp(34px, 5vw, 56px);
       line-height: 1.02;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.035em;
     }
 
     .page-description {
@@ -294,7 +309,7 @@
       font-size: 17px;
     }
 
-    /* Карточки */
+    /* Сетки и карточки */
 
     .grid {
       display: grid;
@@ -543,6 +558,8 @@
       font-size: 13px;
     }
 
+    /* Адаптивная версия */
+
     @media (max-width: 1050px) {
       :root {
         --sidebar-width: 245px;
@@ -620,6 +637,10 @@
         border-radius: 22px;
       }
 
+      .hero h2 {
+        font-size: 36px;
+      }
+
       .statistics,
       .grid.two,
       .grid.three {
@@ -635,6 +656,8 @@
         grid-column: auto;
       }
     }
+
+    /* Печать */
 
     @media print {
       body {
@@ -703,7 +726,9 @@
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-label">Рабочая поездка</div>
+
         <h1>Башкортостан</h1>
+
         <p>
           3–9 августа 2026 года<br>
           Даутова Н.Р.
@@ -713,8 +738,8 @@
       <div id="navigation"></div>
 
       <div class="sidebar-note">
-        Сайт состоит из одного файла. Отметки в чек-листах сохраняются в
-        браузере на конкретном устройстве.
+        Сайт состоит из одного файла. Отметки в чек-листах
+        сохраняются в браузере на конкретном устройстве.
       </div>
     </aside>
 
@@ -760,41 +785,58 @@
       day3: {
         weekday: "Понедельник",
         title: "3 августа",
-        description: "Перелёт, первое посещение площадки и размещение.",
+        description:
+          "Перелёт, первое посещение площадки и размещение.",
+
         note:
-          "Рейсы и размещение указаны как рабочие данные и требуют подтверждения.",
+          "Номер рейса SU 1234 подтверждён. Перед поездкой остаётся проверить отсутствие изменений в расписании и терминале.",
+
         events: [
           {
-            time: "11:40, мск",
-            title: "Вылет из Москвы",
-            description: "Аэропорт Шереметьево. Основная группа.",
-            badge: "Уточнить рейс",
-            warning: true,
+            time: "09:00, мск",
+            title: "Сбор группы в аэропорту",
+            description:
+              "Шереметьево, терминал B.",
+            badge: "Сбор группы",
+            confirmed: true,
             task:
-              "Проверить билеты, багаж и наличие презентаций на резервных носителях."
+              "Приехать к 09:00, найти группу, проверить документы и багаж."
           },
           {
-            time: "15:00",
+            time: "11:40, мск",
+            title: "Вылет в Уфу",
+            description:
+              "Аэрофлот, рейс SU 1234. Шереметьево, терминал B.",
+            badge: "Рейс подтверждён",
+            confirmed: true,
+            task:
+              "Проверить наличие презентаций на ноутбуке и резервных носителях."
+          },
+          {
+            time: "15:00, Уфа",
             title: "Прибытие Портнягиной Т.А.",
-            description: "Аэропорт Уфа.",
+            description:
+              "Рейс S7-5045 Новосибирск — Уфа.",
             badge: "Трансфер",
             warning: true,
             task:
               "Сверить контакт встречающего и данные автомобиля."
           },
           {
-            time: "15:50",
+            time: "15:50, Уфа",
             title: "Прибытие основной группы",
-            description: "Аэропорт Уфа.",
-            badge: "Уточнить рейс",
-            warning: true,
+            description:
+              "Аэрофлот, рейс SU 1234 Москва — Уфа.",
+            badge: "Рейс подтверждён",
+            confirmed: true,
             task:
               "Проверить получение багажа и общий сбор группы."
           },
           {
             time: "16:30–18:00",
             title: "Посещение РГЦ «Именлек»",
-            description: "Уфа, ул. Рихарда Зорге, 71/2.",
+            description:
+              "Уфа, ул. Рихарда Зорге, 71/2.",
             badge: "Осмотр площадки",
             task:
               "Проверить два зала, проекторы, экраны, звук, интернет и доступ."
@@ -802,7 +844,8 @@
           {
             time: "Уточнить",
             title: "Прибытие Соломанидиной О.Ю.",
-            description: "Железнодорожный вокзал Уфы.",
+            description:
+              "Железнодорожный вокзал Уфы.",
             badge: "Нужен билет",
             warning: true,
             task:
@@ -811,15 +854,18 @@
           {
             time: "После 18:00",
             title: "Заселение",
-            description: "Эко-усадьба «Гнездо»? / гостиница в Уфе.",
+            description:
+              "Эко-усадьба «Гнездо»? / гостиница в Уфе.",
             badge: "Не подтверждено",
             warning: true,
             task:
               "Проверить бронь, распределение по номерам, питание и ранний выезд."
           }
         ],
+
         checklist: [
-          "Скачать билеты и ваучеры на телефон.",
+          "Скачать билеты и маршрут-квитанции на телефон.",
+          "Приехать в Шереметьево к 09:00.",
           "Получить телефон водителя.",
           "Получить контакт ответственного за площадку.",
           "Проверить наличие двух залов и двух комплектов оборудования.",
@@ -832,11 +878,13 @@
         title: "4 августа",
         description:
           "Кумертау и Ишимбай: выездные посещения и фиксация наблюдений.",
+
         events: [
           {
             time: "07:00",
             title: "Выезд",
-            description: "Из места размещения.",
+            description:
+              "Из места размещения.",
             task:
               "Проверить заряд техники, комплект материалов, воду и связь с водителем."
           },
@@ -851,14 +899,16 @@
           {
             time: "14:00–15:00",
             title: "Обсуждение и обед",
-            description: "Место уточняется.",
+            description:
+              "Место уточняется.",
             task:
               "Собрать заметки, решения и вопросы по итогам первого визита."
           },
           {
             time: "15:00–18:30",
             title: "ДСО «Добрые сердца»",
-            description: "г. Ишимбай, ул. Северная, 1А.",
+            description:
+              "г. Ишимбай, ул. Северная, 1А.",
             badge: "Уточнить интервалы",
             warning: true,
             task:
@@ -867,7 +917,8 @@
           {
             time: "Около 20:00",
             title: "Возвращение",
-            description: "Место размещения.",
+            description:
+              "Место размещения.",
             task:
               "Скопировать фотографии и заметки, зарядить технику."
           }
@@ -879,13 +930,16 @@
         title: "5 августа",
         description:
           "Туймазинский район, Буздяк и финальная техническая подготовка семинара.",
+
         note:
           "К вечеру должны быть готовы три основные презентации, общая заставка, резервные копии и печатные материалы.",
+
         events: [
           {
             time: "07:00–09:30",
             title: "Переезд",
-            description: "Туймазинский район.",
+            description:
+              "Туймазинский район.",
             task:
               "Проверить материалы и связь с принимающей стороной."
           },
@@ -908,6 +962,14 @@
               "Получить точный состав группы и данные транспорта."
           },
           {
+            time: "13:00–14:00",
+            title: "Обсуждение итогов и обед",
+            description:
+              "Место уточняется.",
+            task:
+              "Собрать материалы двух групп в единый комплект."
+          },
+          {
             time: "15:00–18:00",
             title: "ДСО «Мизгел»",
             description:
@@ -926,7 +988,8 @@
           {
             time: "После 20:00",
             title: "Финальная техническая сверка",
-            description: "Площадка семинара / дистанционно.",
+            description:
+              "Площадка семинара / дистанционно.",
             badge: "Критично",
             important: true,
             task:
@@ -940,11 +1003,13 @@
         title: "6 августа",
         description:
           "Первый день обучающего семинара в РГЦ «Именлек».",
+
         events: [
           {
             time: "До 09:15",
             title: "Проверка площадки",
-            description: "Основной и параллельные залы.",
+            description:
+              "Основной и параллельные залы.",
             badge: "Критично",
             important: true,
             task:
@@ -953,21 +1018,24 @@
           {
             time: "10:00–10:10",
             title: "Приветственная часть",
-            description: "О.Н. Кабанова.",
+            description:
+              "О.Н. Кабанова.",
             task:
               "Открыть заставку, контролировать тайминг и переход."
           },
           {
             time: "10:10–10:17",
             title: "Цели развития стационарных организаций",
-            description: "Е.Г. Бакулина.",
+            description:
+              "Е.Г. Бакулина.",
             task:
               "Запустить презентацию и проверить резервную копию."
           },
           {
             time: "10:17–10:23",
             title: "Проект «Путь к достойной жизни»",
-            description: "А.Л. Битова.",
+            description:
+              "А.Л. Битова.",
             badge: "Презентация № 1",
             task:
               "Слайды на 7 минут, переключение и визуальный таймер."
@@ -975,7 +1043,8 @@
           {
             time: "10:23–10:30",
             title: "Выступление Е.Ю. Береговой",
-            description: "Тема уточняется.",
+            description:
+              "Тема уточняется.",
             badge: "Нужен файл",
             warning: true,
             task:
@@ -990,9 +1059,18 @@
               "Поддерживать два зала и организовать смену групп."
           },
           {
+            time: "13:30–14:30",
+            title: "Обед",
+            description:
+              "Место уточняется.",
+            task:
+              "Проверить послеобеденные презентации и расстановку залов."
+          },
+          {
             time: "14:30–16:00",
             title: "Занятость / психиатрия",
-            description: "Два параллельных семинара.",
+            description:
+              "Два параллельных семинара.",
             badge: "Презентация № 2",
             task:
               "Запустить секцию по социальной занятости и контролировать второй зал."
@@ -1000,7 +1078,8 @@
           {
             time: "16:00–17:00",
             title: "Дискуссия «Личность и личное»",
-            description: "Общий зал.",
+            description:
+              "Общий зал.",
             task:
               "Подготовить микрофоны, вопросы на экране и таймер."
           },
@@ -1020,11 +1099,13 @@
         title: "7 августа",
         description:
           "Второй день семинара, стратегическая сессия и часть отъездов.",
+
         events: [
           {
             time: "До 08:30",
             title: "Техническая проверка",
-            description: "Основной и параллельные залы.",
+            description:
+              "Основной и параллельные залы.",
             badge: "Критично",
             important: true,
             task:
@@ -1033,9 +1114,18 @@
           {
             time: "09:00–10:30",
             title: "«Работа со случаем»",
-            description: "М.Е. Сиснёва.",
+            description:
+              "М.Е. Сиснёва.",
             task:
               "Подготовить раздаточный кейс, таймер, микрофон и фиксацию результатов."
+          },
+          {
+            time: "10:30–11:00",
+            title: "Перерыв",
+            description:
+              "Перестройка залов.",
+            task:
+              "Подготовить два параллельных пространства для мастер-классов."
           },
           {
             time: "11:00–14:00",
@@ -1046,9 +1136,18 @@
               "Поддерживать презентации, раздаточные материалы и смену групп."
           },
           {
+            time: "14:00–15:00",
+            title: "Обед",
+            description:
+              "Место уточняется.",
+            task:
+              "Проверить презентацию стратегической сессии."
+          },
+          {
             time: "15:00–17:00",
             title: "Стратегическая сессия",
-            description: "Межведомственное взаимодействие.",
+            description:
+              "Межведомственное взаимодействие.",
             badge: "Презентация № 3",
             task:
               "Запустить материалы и фиксировать обязательства региона."
@@ -1056,14 +1155,16 @@
           {
             time: "После 17:00",
             title: "Завершение семинара",
-            description: "Сбор оборудования и файлов.",
+            description:
+              "Сбор оборудования и файлов.",
             task:
               "Сделать резервные копии и сфотографировать флипчарты."
           },
           {
             time: "Уточнить",
             title: "Отъезд части экспертов",
-            description: "Аэропорт / вокзал Уфы.",
+            description:
+              "Аэропорт / вокзал Уфы.",
             badge: "Сопоставить с 17:00",
             warning: true,
             task:
@@ -1077,8 +1178,10 @@
         title: "8 августа",
         description:
           "Резервный день, разбор материалов и отъезд Лены Андрев.",
+
         note:
           "В исходном плане на этот день указан только отъезд Лены Андрев. Остальная программа требует подтверждения.",
+
         events: [
           {
             time: "Утро",
@@ -1093,21 +1196,24 @@
           {
             time: "Днём",
             title: "Краткий разбор итогов",
-            description: "Оставшиеся эксперты и организаторы.",
+            description:
+              "Оставшиеся эксперты и организаторы.",
             task:
               "Создать папку «Итоги» и перечень договорённостей."
           },
           {
             time: "Уточнить",
             title: "Отъезд Андрев Л.",
-            description: "Аэропорт / вокзал Уфы.",
+            description:
+              "Аэропорт / вокзал Уфы.",
             task:
               "Проверить билет, трансфер и передачу материалов."
           },
           {
             time: "Вечер",
             title: "Подготовка к отъезду",
-            description: "Даутова Н.Р.",
+            description:
+              "Даутова Н.Р.",
             task:
               "Проверить билет, багаж, заряд техники и резервные копии."
           }
@@ -1119,18 +1225,21 @@
         title: "9 августа",
         description:
           "Отъезд Даутовой Н.Р. и передача итоговых материалов.",
+
         events: [
           {
             time: "Уточнить",
             title: "Выезд из места размещения",
-            description: "Уфа.",
+            description:
+              "Уфа.",
             task:
               "Заложить время на дорогу и регистрацию."
           },
           {
             time: "Уточнить",
             title: "Регистрация и посадка",
-            description: "Аэропорт или железнодорожный вокзал.",
+            description:
+              "Аэропорт или железнодорожный вокзал.",
             badge: "Нужен билет",
             warning: true,
             task:
@@ -1139,7 +1248,8 @@
           {
             time: "После прибытия",
             title: "Передача итоговых материалов",
-            description: "Москва / облачная папка.",
+            description:
+              "Москва / облачная папка.",
             task:
               "Разложить файлы по папкам: презентации, фото, документы, итоги групп и контакты."
           }
@@ -1215,22 +1325,118 @@
     ];
 
     const participantRows = [
-      ["Битова А.Л.", "РБОО «ЦЛП»", "3 августа", "Уточнить", "Проект, занятость, дискуссии, стратегия"],
-      ["Караневская О.В.", "Педагог-дефектолог", "3 августа", "7 августа", "Занятость, мастер-класс АДК"],
-      ["Даутова Н.Р.", "Технический специалист", "3 августа", "9 августа", "Техническое сопровождение всей поездки"],
-      ["Вараева Ю.Р.", "Врач-эндокринолог", "3 августа", "7 августа", "Семинар по питанию"],
-      ["Береговая Е.Б.?", "БФ «Образ жизни»", "3 августа?", "Уточнить", "Выступление, дискуссия, стратегия"],
-      ["Зельдин Л.М.", "Эксперт", "3 августа", "Уточнить", "Выездные посещения"],
-      ["Фадина А.К.", "РБОО «ЦЛП»", "3 августа", "Уточнить", "Визиты, группа по социализации"],
-      ["Портнягина Т.А.", "БФ «Старость в радость»", "3 августа", "7 августа", "Тренинг «Путешествие», занятость"],
-      ["Соломанидина О.Ю.", "Эксперт", "3 августа, поезд", "7 августа", "Визиты, группа по социализации"],
-      ["Гареева А.Р.", "БОФ «Мархамат»", "На месте", "Уточнить", "Дискуссия, права, стратегия"],
-      ["Андрев Л.", "Эксперт по уходу", "5 августа", "8 августа", "Тренинг «Путешествие»"],
-      ["Соловьева Н.В.", "Врач-психиатр", "5 августа", "7 августа", "Психиатрическая секция"],
-      ["Сиснева М.Е.", "Клинический психолог", "5 августа", "7 августа", "Психиатрия, кейс, тренинг"],
-      ["Кантор П.Ю.", "РБОО «ЦЛП», юрист", "5 августа", "14 августа?", "Психиатрия, права"],
-      ["Шалковская О.В.", "СФИ / БФ «Жизненный путь»", "5 августа", "14 августа?", "Занятость, права"],
-      ["Бакулина Е.Г.", "Минтруд России", "5 августа", "Уточнить", "Открытие, дискуссия, стратегия"]
+      [
+        "Битова А.Л.",
+        "РБОО «ЦЛП»",
+        "3 августа",
+        "Уточнить",
+        "Проект, занятость, дискуссии, стратегия"
+      ],
+      [
+        "Караневская О.В.",
+        "Педагог-дефектолог",
+        "3 августа",
+        "7 августа",
+        "Занятость, мастер-класс АДК"
+      ],
+      [
+        "Даутова Н.Р.",
+        "Технический специалист",
+        "3 августа",
+        "9 августа",
+        "Техническое сопровождение всей поездки"
+      ],
+      [
+        "Вараева Ю.Р.",
+        "Врач-эндокринолог",
+        "3 августа",
+        "7 августа",
+        "Семинар по питанию"
+      ],
+      [
+        "Береговая Е.Б.?",
+        "БФ «Образ жизни»",
+        "3 августа?",
+        "Уточнить",
+        "Выступление, дискуссия, стратегия"
+      ],
+      [
+        "Зельдин Л.М.",
+        "Эксперт",
+        "3 августа",
+        "Уточнить",
+        "Выездные посещения"
+      ],
+      [
+        "Фадина А.К.",
+        "РБОО «ЦЛП»",
+        "3 августа",
+        "Уточнить",
+        "Визиты, группа по социализации"
+      ],
+      [
+        "Портнягина Т.А.",
+        "БФ «Старость в радость»",
+        "3 августа",
+        "7 августа",
+        "Тренинг «Путешествие», занятость"
+      ],
+      [
+        "Соломанидина О.Ю.",
+        "Эксперт",
+        "3 августа, поезд",
+        "7 августа",
+        "Визиты, группа по социализации"
+      ],
+      [
+        "Гареева А.Р.",
+        "БОФ «Мархамат»",
+        "На месте",
+        "Уточнить",
+        "Дискуссия, права, стратегия"
+      ],
+      [
+        "Андрев Л.",
+        "Эксперт по уходу",
+        "5 августа",
+        "8 августа",
+        "Тренинг «Путешествие»"
+      ],
+      [
+        "Соловьева Н.В.",
+        "Врач-психиатр",
+        "5 августа",
+        "7 августа",
+        "Психиатрическая секция"
+      ],
+      [
+        "Сиснева М.Е.",
+        "Клинический психолог",
+        "5 августа",
+        "7 августа",
+        "Психиатрия, кейс, тренинг"
+      ],
+      [
+        "Кантор П.Ю.",
+        "РБОО «ЦЛП», юрист",
+        "5 августа",
+        "14 августа?",
+        "Психиатрия, права"
+      ],
+      [
+        "Шалковская О.В.",
+        "СФИ / БФ «Жизненный путь»",
+        "5 августа",
+        "14 августа?",
+        "Занятость, права"
+      ],
+      [
+        "Бакулина Е.Г.",
+        "Минтруд России",
+        "5 августа",
+        "Уточнить",
+        "Открытие, дискуссия, стратегия"
+      ]
     ];
 
     const technicalItems = [
@@ -1266,6 +1472,7 @@
         "Командировочные документы.",
         "Офлайн-копии документов."
       ],
+
       "Техника": [
         "Ноутбук и зарядное устройство.",
         "Телефон, зарядка и пауэрбанк.",
@@ -1274,6 +1481,7 @@
         "Две флешки.",
         "Компактный удлинитель."
       ],
+
       "Для работы": [
         "Распечатанный план поездки.",
         "Список контактов.",
@@ -1281,6 +1489,7 @@
         "Блокнот, ручки, маркеры и стикеры.",
         "Папка для документов и бейдж."
       ],
+
       "Одежда и личное": [
         "Удобная одежда для переездов.",
         "Два деловых комплекта на 6–7 августа.",
@@ -1303,10 +1512,14 @@
     }
 
     function badge(text, type = "") {
-      if (!text) return "";
+      if (!text) {
+        return "";
+      }
 
       return `
-        <span class="badge ${type}">${text}</span>
+        <span class="badge ${type}">
+          ${text}
+        </span>
       `;
     }
 
@@ -1327,11 +1540,13 @@
                   event.badge
                     ? badge(
                         event.badge,
-                        event.warning
-                          ? "warning"
-                          : event.important
-                            ? "important"
-                            : ""
+                        event.confirmed
+                          ? "confirmed"
+                          : event.warning
+                            ? "warning"
+                            : event.important
+                              ? "important"
+                              : ""
                       )
                     : ""
                 }
@@ -1352,8 +1567,14 @@
 
             return `
               <div class="check-item">
-                <input id="${id}" type="checkbox">
-                <label for="${id}">${item}</label>
+                <input
+                  id="${id}"
+                  type="checkbox"
+                >
+
+                <label for="${id}">
+                  ${item}
+                </label>
               </div>
             `;
           }).join("")}
@@ -1367,14 +1588,18 @@
           <table>
             <thead>
               <tr>
-                ${headers.map(header => `<th>${header}</th>`).join("")}
+                ${headers.map(header => `
+                  <th>${header}</th>
+                `).join("")}
               </tr>
             </thead>
 
             <tbody>
               ${rows.map(row => `
                 <tr>
-                  ${row.map(cell => `<td>${cell}</td>`).join("")}
+                  ${row.map(cell => `
+                    <td>${cell}</td>
+                  `).join("")}
                 </tr>
               `).join("")}
             </tbody>
@@ -1386,9 +1611,13 @@
     function renderHome() {
       return `
         <section class="hero">
-          <p class="page-kicker">План поездки</p>
+          <p class="page-kicker">
+            План поездки
+          </p>
 
-          <h2>Республика Башкортостан</h2>
+          <h2>
+            Республика Башкортостан
+          </h2>
 
           <p class="hero-text">
             Рабочий маршрут, программа двухдневного семинара,
@@ -1397,9 +1626,17 @@
           </p>
 
           <div class="chips">
-            <span class="chip">3–9 августа 2026</span>
-            <span class="chip">Техническое сопровождение</span>
-            <span class="chip">Уфа и выездные посещения</span>
+            <span class="chip">
+              3–9 августа 2026
+            </span>
+
+            <span class="chip">
+              Техническое сопровождение
+            </span>
+
+            <span class="chip">
+              Уфа и выездные посещения
+            </span>
           </div>
         </section>
 
@@ -1420,45 +1657,58 @@
           </div>
 
           <div class="statistic">
-            <strong>2+</strong>
-            <span>параллельных зала</span>
+            <strong>09:00</strong>
+            <span>сбор в Шереметьево</span>
           </div>
         </section>
 
-        <section class="grid two" style="margin-top: 18px">
+        <section
+          class="grid two"
+          style="margin-top: 18px"
+        >
           <article class="card note">
-            <h3>Как пользоваться сайтом</h3>
+            <h3>
+              Перелёт 3 августа
+            </h3>
 
             <p>
-              Выберите раздел в меню. Адрес после знака
-              <strong>#</strong> меняется, поэтому можно дать прямую
-              ссылку на конкретный день.
+              <strong>09:00</strong> — сбор группы
+              в Шереметьево, терминал B.<br>
+
+              <strong>11:40</strong> — вылет Аэрофлотом,
+              рейс SU 1234.
             </p>
           </article>
 
           <article class="card warning">
-            <h3>Неподтверждённые сведения</h3>
+            <h3>
+              Неподтверждённые сведения
+            </h3>
 
             <p>
-              Рейсы, часть трансферов, размещение, отъезды и программа
-              8 августа требуют подтверждения.
+              Часть трансферов, размещение, некоторые отъезды
+              и программа 8 августа требуют подтверждения.
             </p>
           </article>
         </section>
 
-        <h3 class="section-title">Ключевые задачи Даутовой Н.Р.</h3>
+        <h3 class="section-title">
+          Ключевые задачи Даутовой Н.Р.
+        </h3>
 
         <section class="grid three">
           <article class="card">
             <h3>Презентации</h3>
+
             <p>
-              Собрать финальные версии, проверить шрифты, видео,
-              порядок файлов и резервные копии.
+              Собрать финальные версии, проверить шрифты,
+              видео, порядок файлов и резервные копии.
             </p>
           </article>
 
           <article class="card">
             <h3>Площадка</h3>
+
             <p>
               Проверить проекторы, экраны, звук, интернет,
               флипчарты и специальное оборудование.
@@ -1467,6 +1717,7 @@
 
           <article class="card">
             <h3>Итоги</h3>
+
             <p>
               Собрать фотографии флипчартов, материалы групп,
               контакты и принятые договорённости.
@@ -1480,14 +1731,21 @@
       const day = dayPages[pageName];
 
       return `
-        ${pageHeader(day.weekday, day.title, day.description)}
+        ${pageHeader(
+          day.weekday,
+          day.title,
+          day.description
+        )}
 
         ${createEvents(day.events)}
 
         ${
           day.note
             ? `
-              <article class="card warning" style="margin-top: 18px">
+              <article
+                class="card warning"
+                style="margin-top: 18px"
+              >
                 <h3>Важно</h3>
                 <p>${day.note}</p>
               </article>
@@ -1498,8 +1756,14 @@
         ${
           day.checklist
             ? `
-              <h3 class="section-title">Задачи дня</h3>
-              ${createChecklist(day.checklist, pageName)}
+              <h3 class="section-title">
+                Задачи дня
+              </h3>
+
+              ${createChecklist(
+                day.checklist,
+                pageName
+              )}
             `
             : ""
         }
@@ -1511,11 +1775,12 @@
         const copy = [...row];
         const status = copy[5];
 
-        copy[5] = status === "В работе"
-          ? badge(status, "important")
-          : status === "Уточнить"
-            ? badge(status, "warning")
-            : badge(status);
+        copy[5] =
+          status === "В работе"
+            ? badge(status, "important")
+            : status === "Уточнить"
+              ? badge(status, "warning")
+              : badge(status);
 
         return copy;
       });
@@ -1539,7 +1804,9 @@
           rows
         )}
 
-        <h3 class="section-title">Проверка каждого файла</h3>
+        <h3 class="section-title">
+          Проверка каждого файла
+        </h3>
 
         ${createChecklist(
           [
@@ -1569,9 +1836,11 @@
             "Отъезд",
             "Участие"
           ],
+
           participantRows.map(row =>
             row.map(cell =>
-              cell === "Даутова Н.Р." || cell === "9 августа"
+              cell === "Даутова Н.Р." ||
+              cell === "9 августа"
                 ? `<strong>${cell}</strong>`
                 : cell
             )
@@ -1596,6 +1865,7 @@
             "Адрес / канал",
             "По каким вопросам"
           ],
+
           [
             [
               "Даутова Н.Р.",
@@ -1667,15 +1937,27 @@
         )}
 
         <div class="toolbar">
-          <button class="button" id="print-button" type="button">
+          <button
+            class="button"
+            id="print-button"
+            type="button"
+          >
             Печатать страницу
           </button>
 
-          <button class="button secondary" id="check-all-button" type="button">
+          <button
+            class="button secondary"
+            id="check-all-button"
+            type="button"
+          >
             Отметить всё
           </button>
 
-          <button class="button danger" id="reset-button" type="button">
+          <button
+            class="button danger"
+            id="reset-button"
+            type="button"
+          >
             Сбросить отметки
           </button>
         </div>
@@ -1687,11 +1969,17 @@
           </div>
 
           <div class="progress-track">
-            <div id="progress-bar" class="progress-bar"></div>
+            <div
+              id="progress-bar"
+              class="progress-bar"
+            ></div>
           </div>
         </div>
 
-        ${createChecklist(technicalItems, "tech")}
+        ${createChecklist(
+          technicalItems,
+          "tech"
+        )}
       `;
     }
 
@@ -1708,7 +1996,6 @@
             <h3>Критично</h3>
 
             <ul class="plain-list">
-              <li>Точные билеты 3, 7, 8 и 9 августа.</li>
               <li>Обратный билет Даутовой Н.Р.</li>
               <li>Размещение и распределение по номерам.</li>
               <li>Трансферы и телефон водителя.</li>
@@ -1755,12 +2042,18 @@
         )}
 
         <section class="grid two">
-          ${Object.entries(packingGroups).map(([title, items], groupIndex) => `
-            <article class="card">
-              <h3>${title}</h3>
-              ${createChecklist(items, `packing-${groupIndex + 1}`)}
-            </article>
-          `).join("")}
+          ${Object.entries(packingGroups)
+            .map(([title, items], groupIndex) => `
+              <article class="card">
+                <h3>${title}</h3>
+
+                ${createChecklist(
+                  items,
+                  `packing-${groupIndex + 1}`
+                )}
+              </article>
+            `)
+            .join("")}
         </section>
 
         <p class="footer-note">
@@ -1781,25 +2074,34 @@
     };
 
     function buildNavigation() {
-      const navigation = document.getElementById("navigation");
+      const navigation =
+        document.getElementById("navigation");
 
-      navigation.innerHTML = navigationGroups.map(group => `
-        <div class="navigation-title">${group.title}</div>
+      navigation.innerHTML =
+        navigationGroups.map(group => `
+          <div class="navigation-title">
+            ${group.title}
+          </div>
 
-        <nav class="navigation">
-          ${group.items.map(([page, label]) => `
-            <button type="button" data-page="${page}">
-              ${label}
-            </button>
-          `).join("")}
-        </nav>
-      `).join("");
+          <nav class="navigation">
+            ${group.items.map(([page, label]) => `
+              <button
+                type="button"
+                data-page="${page}"
+              >
+                ${label}
+              </button>
+            `).join("")}
+          </nav>
+        `).join("");
 
-      navigation.querySelectorAll("[data-page]").forEach(button => {
-        button.addEventListener("click", () => {
-          openPage(button.dataset.page);
+      navigation
+        .querySelectorAll("[data-page]")
+        .forEach(button => {
+          button.addEventListener("click", () => {
+            openPage(button.dataset.page);
+          });
         });
-      });
     }
 
     function saveCheckboxState(checkbox) {
@@ -1810,18 +2112,24 @@
     }
 
     function initialiseCheckboxes() {
-      const checkboxes = document.querySelectorAll(
-        'input[type="checkbox"]'
-      );
+      const checkboxes =
+        document.querySelectorAll(
+          'input[type="checkbox"]'
+        );
 
       checkboxes.forEach(checkbox => {
         checkbox.checked =
-          localStorage.getItem(`bashkortostan-${checkbox.id}`) === "1";
+          localStorage.getItem(
+            `bashkortostan-${checkbox.id}`
+          ) === "1";
 
-        checkbox.addEventListener("change", () => {
-          saveCheckboxState(checkbox);
-          updateProgress();
-        });
+        checkbox.addEventListener(
+          "change",
+          () => {
+            saveCheckboxState(checkbox);
+            updateProgress();
+          }
+        );
       });
 
       updateProgress();
@@ -1834,15 +2142,25 @@
         )
       ];
 
-      if (!checkboxes.length) return;
+      if (!checkboxes.length) {
+        return;
+      }
 
-      const completed = checkboxes.filter(item => item.checked).length;
-      const percent = Math.round(
-        completed / checkboxes.length * 100
-      );
+      const completed =
+        checkboxes.filter(item => item.checked).length;
 
-      const bar = document.getElementById("progress-bar");
-      const text = document.getElementById("progress-text");
+      const percent =
+        Math.round(
+          completed /
+          checkboxes.length *
+          100
+        );
+
+      const bar =
+        document.getElementById("progress-bar");
+
+      const text =
+        document.getElementById("progress-text");
 
       if (bar) {
         bar.style.width = `${percent}%`;
@@ -1855,64 +2173,92 @@
     }
 
     function initialiseTechButtons() {
-      const printButton = document.getElementById("print-button");
+      const printButton =
+        document.getElementById("print-button");
+
       const checkAllButton =
         document.getElementById("check-all-button");
-      const resetButton = document.getElementById("reset-button");
+
+      const resetButton =
+        document.getElementById("reset-button");
 
       if (printButton) {
-        printButton.addEventListener("click", () => window.print());
+        printButton.addEventListener(
+          "click",
+          () => window.print()
+        );
       }
 
       if (checkAllButton) {
-        checkAllButton.addEventListener("click", () => {
-          document
-            .querySelectorAll('input[id^="tech-"]')
-            .forEach(checkbox => {
-              checkbox.checked = true;
-              saveCheckboxState(checkbox);
-            });
+        checkAllButton.addEventListener(
+          "click",
+          () => {
+            document
+              .querySelectorAll(
+                'input[id^="tech-"]'
+              )
+              .forEach(checkbox => {
+                checkbox.checked = true;
+                saveCheckboxState(checkbox);
+              });
 
-          updateProgress();
-        });
+            updateProgress();
+          }
+        );
       }
 
       if (resetButton) {
-        resetButton.addEventListener("click", () => {
-          const confirmed = window.confirm(
-            "Сбросить все сохранённые отметки?"
-          );
+        resetButton.addEventListener(
+          "click",
+          () => {
+            const confirmed =
+              window.confirm(
+                "Сбросить все сохранённые отметки?"
+              );
 
-          if (!confirmed) return;
+            if (!confirmed) {
+              return;
+            }
 
-          Object.keys(localStorage)
-            .filter(key => key.startsWith("bashkortostan-"))
-            .forEach(key => localStorage.removeItem(key));
+            Object.keys(localStorage)
+              .filter(key =>
+                key.startsWith("bashkortostan-")
+              )
+              .forEach(key =>
+                localStorage.removeItem(key)
+              );
 
-          document
-            .querySelectorAll('input[type="checkbox"]')
-            .forEach(checkbox => {
-              checkbox.checked = false;
-            });
+            document
+              .querySelectorAll(
+                'input[type="checkbox"]'
+              )
+              .forEach(checkbox => {
+                checkbox.checked = false;
+              });
 
-          updateProgress();
-        });
+            updateProgress();
+          }
+        );
       }
     }
 
-    function openPage(pageName, updateAddress = true) {
-      const pageElement = document.getElementById("page");
+    function openPage(
+      pageName,
+      updateAddress = true
+    ) {
+      const pageElement =
+        document.getElementById("page");
 
       const validPage =
-        renderers[pageName] || dayPages[pageName]
+        renderers[pageName] ||
+        dayPages[pageName]
           ? pageName
           : "home";
 
-      if (dayPages[validPage]) {
-        pageElement.innerHTML = renderDay(validPage);
-      } else {
-        pageElement.innerHTML = renderers[validPage]();
-      }
+      pageElement.innerHTML =
+        dayPages[validPage]
+          ? renderDay(validPage)
+          : renderers[validPage]();
 
       document
         .querySelectorAll("[data-page]")
@@ -1927,17 +2273,25 @@
         updateAddress &&
         window.location.hash !== `#${validPage}`
       ) {
-        history.pushState(null, "", `#${validPage}`);
+        history.pushState(
+          null,
+          "",
+          `#${validPage}`
+        );
       }
 
-      const activeButton = document.querySelector(
-        `[data-page="${validPage}"]`
-      );
+      const activeButton =
+        document.querySelector(
+          `[data-page="${validPage}"]`
+        );
 
       document.title =
         `${activeButton?.textContent.trim() || "План"} · Башкортостан`;
 
-      document.body.classList.remove("menu-open");
+      document.body.classList.remove(
+        "menu-open"
+      );
+
       window.scrollTo(0, 0);
 
       initialiseCheckboxes();
@@ -1946,30 +2300,52 @@
 
     buildNavigation();
 
-    const menuButton = document.getElementById("menu-button");
+    const menuButton =
+      document.getElementById("menu-button");
 
-    menuButton.addEventListener("click", () => {
-      document.body.classList.toggle("menu-open");
-    });
-
-    document.addEventListener("click", event => {
-      const menuIsOpen =
-        document.body.classList.contains("menu-open");
-
-      if (
-        menuIsOpen &&
-        !event.target.closest(".sidebar") &&
-        !event.target.closest("#menu-button")
-      ) {
-        document.body.classList.remove("menu-open");
+    menuButton.addEventListener(
+      "click",
+      () => {
+        document.body.classList.toggle(
+          "menu-open"
+        );
       }
-    });
+    );
 
-    window.addEventListener("hashchange", () => {
-      openPage(window.location.hash.slice(1), false);
-    });
+    document.addEventListener(
+      "click",
+      event => {
+        const menuIsOpen =
+          document.body.classList.contains(
+            "menu-open"
+          );
 
-    openPage(window.location.hash.slice(1) || "home", false);
+        if (
+          menuIsOpen &&
+          !event.target.closest(".sidebar") &&
+          !event.target.closest("#menu-button")
+        ) {
+          document.body.classList.remove(
+            "menu-open"
+          );
+        }
+      }
+    );
+
+    window.addEventListener(
+      "hashchange",
+      () => {
+        openPage(
+          window.location.hash.slice(1),
+          false
+        );
+      }
+    );
+
+    openPage(
+      window.location.hash.slice(1) || "home",
+      false
+    );
   </script>
 </body>
 </html>
